@@ -4,45 +4,39 @@ Customizing Shortcut's colors and fonts is done through changing variables defin
 
 ## Reference
 
-**$body-font-family**:
+**$body-font-family**: Font family for the episode descriptions on the landing page.
  
-**$header-font-family**:
+**$header-font-family**: Font family for headers in general, including the episode numbers on landing page.
  
-**$episode-header-font**:
+**$episode-header-font**: Specific font family override for episode names in clipping view.
  
-**$episode-air-date-font**:
+**$episode-air-date-font**: Specific font family override for episode air date in clipping view.
  
-**$open-sans**:
+**$open-sans**: Defines the Open Sans font, generally.
  
-**$bg-color**:
+**$bg-color**: Background color of most text areas.
  
 **$transcript-text-color**:
  
 **$disabled-color**:
  
-**$body-color**:
+**$body-color**: Color of body text.
  
 **$body-background**:
  
-**$primary-color**:
+**$primary-color**: The primary highlight color of the theme. Affects many elements. See diagrams below.
+  
+**$primary-color-post-compression**: You need to set this to whatever color your primary color ends up being post-compression, after it's rendered to an mp4. The color will change slightly and look weird on the background in the Share view otherwise.
  
-**$primary-color-light**:
+**$selection-color**: The color of text highlighted with a mouse or tap.
  
-**$primary-color-post-compression**:
+**$secondary-color**: The secondary highlight color of the theme. Affects many elements. See diagrams below.
  
-**$selection-color**:
+**$secondary-color-text**: This is the color of any text that shows up on top of `$secondary-color`, so make sure it's a good, readable contrast.
  
-**$secondary-color**:
+**$tertiary-color**: The tertiary highlight color of the theme. Affects many elements. See diagrams below.
  
-**$secondary-color-text**:
- 
-**$secondary-color-light**:
- 
-**$tertiary-color**:
- 
-**$tertiary-color-light**:
- 
-**$tertiary-color-text**:
+**$tertiary-color-text**: This is the color of any text that shows up on top of `$tertiary-color`, so make sure it's a good, readable contrast.
  
 **$primary-color-button**:
  
