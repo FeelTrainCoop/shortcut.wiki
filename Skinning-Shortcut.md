@@ -37,9 +37,7 @@ Customizing Shortcut's colors and fonts is done through changing variables defin
 **$tertiary-color**: The tertiary highlight color of the theme. Affects many elements. See diagrams below.
  
 **$tertiary-color-text**: This is the color of any text that shows up on top of `$tertiary-color`, so make sure it's a good, readable contrast.
- 
-**$primary-color-button**:
- 
+  
 **$break-xs**:
  
 **$break-s**:
@@ -50,35 +48,17 @@ Customizing Shortcut's colors and fonts is done through changing variables defin
  
 **$break-h-s**:
  
-**$anim-color-1**:
+**$anim-color-N**: The background color of the Nth available animation theme (N = 1, 2, 3, or 4).
+
+**$anim-color-highlight-N**: The highlighted text color of the Nth available animation theme (N = 1, 2, 3, or 4). 
+
+**$anim-color-wave-N**: The wave color of the Nth available animation theme (N = 1, 2, 3, or 4).
  
-**$anim-color-highlight-1**:
+**$anim-font-family**: The font that the animation renders dynamic text in.
  
-**$anim-color-wave-1**:
+**$anim-font-family-episode-number**: The font that the animation renders the episode number in.
  
-**$anim-color-2**:
- 
-**$anim-color-highlight-2**:
- 
-**$anim-color-wave-2**:
- 
-**$anim-color-3**:
- 
-**$anim-color-highlight-3**:
- 
-**$anim-color-wave-3**:
- 
-**$anim-color-4**:
- 
-**$anim-color-highlight-4**:
- 
-**$anim-color-wave-4**:
- 
-**$anim-font-family**:
- 
-**$anim-font-family-episode-number**:
- 
-**$anim-footer-image**:
+**$anim-footer-image**: The footer image. Must point to a 400x80 pixel transparent PNG.
  
 **$previewcontainer-height**:
  
