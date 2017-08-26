@@ -2,6 +2,14 @@
 
 Customizing Shortcut's colors and fonts is done through changing variables defined in [_variables.scss](https://github.com/FeelTrainCoop/shortcut/blob/master/client/src/styles/_variables.scss).
 
+## Landing Page
+
+![A diagram of Sass variables for the landing page.](https://github.com/FeelTrainCoop/shortcut/blob/css-cleanup/doc-assets/skinning/Landing.png)
+
+## Clipping and Preview
+
+![A diagram of Sass variables for the clipping and preview page.](https://github.com/FeelTrainCoop/shortcut/blob/css-cleanup/doc-assets/skinning/Clipping.png)
+
 ## Reference
 
 **$body-font-family**: Font family for the episode descriptions on the landing page.
@@ -75,14 +83,7 @@ Customizing Shortcut's colors and fonts is done through changing variables defin
  
 **$subhead-height**:
  
-**$transcript-font-size**:
- 
-**$transcript-line-height**:
+**$transcript-font-size**: Font size of the transcript text.
 
-## Landing Page
+**$transcript-line-height**: Line height of the transcript text.
 
-![A diagram of Sass variables for the landing page.](https://github.com/FeelTrainCoop/shortcut/blob/css-cleanup/doc-assets/skinning/Landing.png)
-
-## Clipping and Preview
-
-![A diagram of Sass variables for the clipping and preview page.](https://github.com/FeelTrainCoop/shortcut/blob/css-cleanup/doc-assets/skinning/Clipping.png)
