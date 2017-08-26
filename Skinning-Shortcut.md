@@ -4,11 +4,11 @@ Customizing Shortcut's colors and fonts is done through changing variables defin
 
 ## Landing Page
 
-![A diagram of Sass variables for the landing page.](https://github.com/FeelTrainCoop/shortcut/blob/css-cleanup/doc-assets/skinning/Landing.png)
+![A diagram of Sass variables for the landing page.](https://github.com/FeelTrainCoop/shortcut/blob/master/doc-assets/skinning/Landing.png)
 
 ## Clipping and Preview
 
-![A diagram of Sass variables for the clipping and preview page.](https://github.com/FeelTrainCoop/shortcut/blob/css-cleanup/doc-assets/skinning/Clipping.png)
+![A diagram of Sass variables for the clipping and preview page.](https://github.com/FeelTrainCoop/shortcut/blob/master/doc-assets/skinning/Clipping.png)
 
 ## Reference
 
