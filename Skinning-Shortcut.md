@@ -16,13 +16,13 @@ Customizing Shortcut's colors and fonts is done through changing variables defin
  
 **$bg-color**: Background color of most text areas.
  
-**$transcript-text-color**:
+**$transcript-text-color**: Color of the transcript text.
  
 **$disabled-color**:
  
 **$body-color**: Color of body text.
  
-**$body-background**:
+**$body-background**: Color of the basic background of the `<body>` element of the page.
  
 **$primary-color**: The primary highlight color of the theme. Affects many elements. See diagrams below.
   
@@ -38,13 +38,10 @@ Customizing Shortcut's colors and fonts is done through changing variables defin
  
 **$tertiary-color-text**: This is the color of any text that shows up on top of `$tertiary-color`, so make sure it's a good, readable contrast.
   
-**$break-xs**:
- 
-**$break-s**:
- 
-**$break-m**:
- 
-**$break-l**:
+**$break-xs**: Breakpoint for the extra-small responsive layout.
+**$break-s**: Breakpoint for the small responsive layout.
+**$break-m**: Breakpoint for the medium responsive layout.
+**$break-l**: Breakpoint for the large responsive layout.
  
 **$break-h-s**:
  
