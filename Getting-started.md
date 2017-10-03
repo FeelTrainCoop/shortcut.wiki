@@ -72,3 +72,27 @@ Next, we need to give Shortcut programmatic write access to this bucket. We'll d
 * Click "Create User"
 
 Now you should see an access key and a secret key (the secret key needs to be revealed by clicking "Show"). Copy both of those values and put them in your `server/.env` file as 
+
+```bash
+AWS_ACCESS_KEY_ID=your-access-key
+AWS_SECRET_ACCESS_KEY=your-secret-access-key
+```
+
+Start your server!
+
+```bash
+cd server/
+npm start
+```
+
+## Pre-process your sample episode
+
+Episodes need to have their waveform data pre-processed and uploaded to S3. The sample episode is ID number 580, so go to the following URL in a browser:
+
+http://localhost:3000/api/ABC123/update/580
+
+`ABC123` is the default `API_HASH` variable set in `server/.env`. `580` corresponds to the episode number. So our API for updating episodes is `${YOUR_SERVER}/api/${API_HASH}/update/${EPISODE_ID}`.
+
+Wait a while, potentially for a few minutes, for processing to occur. You'll eventually get a success message like: `{"status":"success","showNumber":"580"}`.
+
+## Test it out!
