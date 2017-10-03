@@ -1,38 +1,82 @@
-I have a podcast, what do I do
+If you're looking at this page it's because you're a developer and you're interested in getting Shortcut up and running for a podcast! The first thing you need to do is get it set up in a local development environment.
 
-GET IT RUNNING LOCALLY ON MAC OS X
+Right now, we have instructions for getting this environment set up on MacOS. In the future we'll have Linux and Windows guides as well.
 
-Install homebrew
-Install git, install nodejs 6+, install node-gyp
-INSTALL FFMPEG via brew
+# Running locally on MacOS
 
+First, we recommend you [install Homebrew](https://brew.sh/) as this makes installing dependencies much, much easier.
+
+Next, install [Git](https://git-scm.com/) if you don't already have it.
+
+```bash
+brew install git
+```
+
+Next install [ffmpeg](http://ffmpeg.org/):
+
+```bash
+brew install ffmpeg
+```
+
+Now install [Node.js](https://nodejs.org/). We recommend at least version 6.0 or higher. Homebrew should give you the latest "current" build by default (`v8.6.0` as of writing this).
+
+```bash
+brew install node
+```
+
+This also installs [npm](https://www.npmjs.com/), a package manager for Node.js, which we'll use to install some more dependencies. Use npm to install `node-gyp` (also a slur for Romani people, you can thank whatever [engineers at Google](https://en.wikipedia.org/wiki/GYP_(software)) for naming it that.
+
+```bash
+npm install -g node-gyp
+```
+
+And now a whole bunch of dependencies we need for the server-side rendering of videos:
+
+```bash
 brew install pkg-config cairo libpng jpeg giflib
+```
+
+Next up, grab the Shortcut project from Github!
+
+```bash
 git clone git@github.com:FeelTrainCoop/shortcut.git
+
+```
+
+...and now install EVEN MORE dependencies for the client and the server portions of the project, because computer software is a nightmare.
+
+```bash
 cd shortcut/client/
 npm install
 cd ../server
 npm install
+```
 
+Copy our environment variable template file to the real environment variable file that the server will use, then start the server:
+
+```bash
 cp .env-template .env
-
 npm start
+```
 
-open a new terminal
+Open a new terminal window/tab and go to the Shortcut client directory and run the local webpack-driven development server.
 
-cd shortcut/client
-
+```bash
+cd ../client
 npm run serve
+```
 
-open localhost:8000 in a web browser, going to take up to 10-15 seconds to load the first time because of webpack compiling, but will hotload after that!
+Open http://localhost:8000 in a web browser! It's going to take up to 10-15 seconds to load the first time because of webpack compiling, but will hotload very quickly after that.
 
-will have an empty “recent episodes” list. now it’s time to add an episode!
+At this point you should see Shortcut running! It will have an empty “recent episodes” list, because there are no episodes available.
 
-first, you can try this sample “podcast episode” … it’s really just a few sentences long but is an instructive test
+## Add the sample episode
+
+What we're going to do at this point is run you through the process of installing a sample episode that we provide. It’s really just a few sentences long but is an instructive test.
 
 *download instructions, run on a server, have CORS enabled*
 
 SET THE DATABUCKET ON CLIENT AND SERVER
-
 …we should probably unify these!
 
 ## Set up your AWS S3 bucket
