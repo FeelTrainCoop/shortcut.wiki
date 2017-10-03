@@ -47,4 +47,13 @@ The Shortcut server creates the videos and then uploads them to S3 for semi-perm
 * Click "Next" twice to get to "Set Permissions" and under "Manage public permissions" select "Grant public read access to this bucket" (videos are created and uploaded to S3, so users need to be able to download those videos)
 * Hit "Next" and then "Create Bucket"
 
+Next, we need to give Shortcut programmatic write access to this bucket. We'll do this the way Amazon suggests, which is to create an IAM user just for Shortcut.
 
+* Go to [your IAM dashboard](https://console.aws.amazon.com/iam/).
+* Click "Users" in the left-hand menu
+* Click "Add User" at the top
+* Pick a user name
+* Select "Programmatic access" under "Access type" and hit "Next"
+* Select "Create Group"
+* Scroll down (or use the search filter) and find "AmazonS3FullAccess" and tick the box
+![A screenshot of this portion of the S3 user interface.](https://raw.githubusercontent.com/FeelTrainCoop/shortcut/master/doc-assets/getting-started/group-permissions.png?token=AAQQ1gPN6WVtw6ALeddPOiKTCxjoMoH-ks5Z3SaDwA%3D%3D)
