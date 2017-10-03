@@ -47,13 +47,28 @@ The Shortcut server creates the videos and then uploads them to S3 for semi-perm
 * Click "Next" twice to get to "Set Permissions" and under "Manage public permissions" select "Grant public read access to this bucket" (videos are created and uploaded to S3, so users need to be able to download those videos)
 * Hit "Next" and then "Create Bucket"
 
+In your `server/.env` file, put your region code and S3 bucket name in the following variables:
+
+```bash
+AWS_REGION=your-region-code
+AWS_S3_BUCKET_NAME=your-bucket-name
+```
+
+If you're having trouble finding your region code, just look at the browser URL when you're viewing your S3 bucket in the console. It'll look something like `https://s3.console.aws.amazon.com/s3/buckets/your-bucket-name/?region=your-region-code&tab=overview`, so you can just grab the region code from there.
+
 Next, we need to give Shortcut programmatic write access to this bucket. We'll do this the way Amazon suggests, which is to create an IAM user just for Shortcut.
 
 * Go to [your IAM dashboard](https://console.aws.amazon.com/iam/).
 * Click "Users" in the left-hand menu
 * Click "Add User" at the top
-* Pick a user name
+* Enter a user name
 * Select "Programmatic access" under "Access type" and hit "Next"
 * Select "Create Group"
+* Enter a group name ("s3-full-access" is fine)
 * Scroll down (or use the search filter) and find "AmazonS3FullAccess" and tick the box
 ![A screenshot of this portion of the S3 user interface.](https://raw.githubusercontent.com/FeelTrainCoop/shortcut/master/doc-assets/getting-started/group-permissions.png?token=AAQQ1gPN6WVtw6ALeddPOiKTCxjoMoH-ks5Z3SaDwA%3D%3D)
+* Click "Create Group"
+* Ensure that your new group is selected in the group selection dialog, then click "Next: Review"
+* Click "Create User"
+
+Now you should see an access key and a secret key (the secret key needs to be revealed by clicking "Show"). Copy both of those values and put them in your `server/.env` file as 
