@@ -95,4 +95,14 @@ http://localhost:3000/api/ABC123/update/580
 
 Wait a while, potentially for a few minutes, for processing to occur. You'll eventually get a success message like: `{"status":"success","showNumber":"580"}`.
 
+Now your test podcast is ready to be shared via Shortcut!
+
 ## Test it out!
+
+Make sure you're running both the Shortcut server (`npm start` in the server directory) and the local dev server for Shortcut client (`npm run serve` in the client directory).
+
+The server runs on `localhost:3000` and the dev client runs on `localhost:8000` -- go to http://localhost:8000 now and you should see a landing page that looks like this:
+
+(TODO: picture of landing page once the test episode data is created)
+
+Click on the episode, select some text to share, click "Next", and you should have a playable, downloadable, shareable MP4 clip!
