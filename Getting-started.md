@@ -1,0 +1,36 @@
+I have a podcast, what do I do
+
+GET IT RUNNING LOCALLY ON MAC OS X
+
+Install homebrew
+Install git, install nodejs 6+, install node-gyp
+INSTALL FFMPEG via brew
+
+brew install pkg-config cairo libpng jpeg giflib
+git clone git@github.com:FeelTrainCoop/shortcut.git
+cd shortcut/client/
+npm install
+cd ../server
+npm install
+
+cp .env-template .env
+
+npm start
+
+open a new terminal
+
+cd shortcut/client
+
+npm run serve
+
+open localhost:8000 in a web browser, going to take up to 10-15 seconds to load the first time because of webpack compiling, but will hotload after that!
+
+will have an empty “recent episodes” list. now it’s time to add an episode!
+
+first, you can try this sample “podcast episode” … it’s really just a few sentences long but is an instructive test
+
+*download instructions, run on a server, have CORS enabled*
+
+SET THE DATABUCKET ON CLIENT AND SERVER
+
+…we should probably unify these!
