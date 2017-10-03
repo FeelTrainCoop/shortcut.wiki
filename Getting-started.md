@@ -34,3 +34,17 @@ first, you can try this sample “podcast episode” … it’s really just a fe
 SET THE DATABUCKET ON CLIENT AND SERVER
 
 …we should probably unify these!
+
+## Set up your AWS S3 bucket
+
+The Shortcut server creates the videos and then uploads them to S3 for semi-permanent storage and access. Because users then download those videos, we need to create a public-readable S3 bucket.
+
+* Log in to AWS
+* Go to [your S3 dashboard](https://s3.console.aws.amazon.com/s3/).
+* Click "Create Bucket"
+* Name it something like `shortcut-my-project`
+* Select a region, ideally one geographically close to most of your listeners
+* Click "Next" twice to get to "Set Permissions" and under "Manage public permissions" select "Grant public read access to this bucket" (videos are created and uploaded to S3, so users need to be able to download those videos)
+* Hit "Next" and then "Create Bucket"
+
+
