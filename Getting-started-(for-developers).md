@@ -24,7 +24,7 @@ Now install [Node.js](https://nodejs.org/). We recommend at least version 6.0 or
 brew install node
 ```
 
-This also installs [npm](https://www.npmjs.com/), a package manager for Node.js, which we'll use to install some more dependencies. Use npm to install `node-gyp` (also a slur for Romani people, you can thank whatever [engineers at Google](https://en.wikipedia.org/wiki/GYP_(software)) for naming it that.
+This also installs [npm](https://www.npmjs.com/), a package manager for Node.js, which we'll use to install some more dependencies. Use npm to install `node-gyp` (also a slur for Romani people, you can thank whatever [engineers at Google](https://en.wikipedia.org/wiki/GYP_(software)) thought "Generate Your Projects" would be fun and catchy).
 
 ```bash
 npm install -g node-gyp
