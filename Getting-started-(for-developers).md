@@ -150,3 +150,25 @@ The server runs on `localhost:3000` and the dev client runs on `localhost:8000` 
 (TODO: picture of landing page once the test episode data is created)
 
 Click on the episode, select some text to share, click "Next", and you should have a playable, downloadable, shareable MP4 clip!
+
+## Set up social media sharing
+
+In order to enable direct sharing to Twitter and Facebook, you'll need to register applications on both services.
+
+### Setting up Twitter sharing
+
+TODO
+
+### Setting up Facebook sharing
+
+TODO
+
+### Testing social media sharing
+
+TODO
+
+## Conclusion
+
+And that's it! At this point you should have a locally-run instance of Shortcut that serves up a single episode, our test episode we provided you.
+
+But of course, you don't want to serve up a test episode. You want to provide your own episodes to your listeners. To do that, you'll need to move on to the next step of this guide, [[Importing Your Own Podcast]].
