@@ -137,7 +137,7 @@ http://localhost:3000/api/ABC123/update/580
 
 `ABC123` is the default `API_HASH` variable set in `server/.env`. `580` corresponds to the episode number. So our API for updating episodes is `${YOUR_SERVER}/api/${API_HASH}/update/${EPISODE_ID}`.
 
-Wait a while, potentially for a few minutes, for processing to occur. You'll eventually get a success message like: `{"status":"success","showNumber":"580"}`.
+Wait a while, potentially for a few minutes, for processing and uploading to occur. You'll eventually get a success message like: `{"status":"success","showNumber":"580"}`. You can test to make sure it worked by examining your S3 bucket contents. There should be a directory called "episodes" containing a file called `580-data_1507061794220.json`. (You don't need to know what's exactly in this file but it contains the metadata for your episode, the fullly timing-aligned transcript, and the waveform data.)
 
 Now your test podcast is ready to be shared via Shortcut!
 
