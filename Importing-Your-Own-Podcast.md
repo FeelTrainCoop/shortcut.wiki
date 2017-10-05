@@ -1,4 +1,4 @@
-Getting your own podcast content into Shortcut involves two major steps: obtaining a transcript, aligning the transcript. Along the way we'll be organizing our files.
+Getting your own podcast content into Shortcut involves two major steps: obtaining a transcript, aligning the transcript. Along the way we'll be organizing our files and serving them on a local http server.
 
 # Get your files ready
 
@@ -25,6 +25,51 @@ You can request a free transcription as part of their trial, so let's do that no
 
 Once you get that email and click the link to go to their Transcript Editor tool, you'll see what looks like a word processor. You can press play to hear a preview of the transcript, and you can directly edit the transcript as well. You might find [their tutorial video](https://www.youtube.com/watch?v=iAJ3UA-N6q4&feature=youtu.be) helpful here, too. Once you're happy with the transcript (or once you get impatient and decide "good enough"), you can select "Save" and then "Download". You'll be prompted with some options -- next to "Speaker names" and "Timestamps" select "Remove". This will give you just the text of the speech without any extra data. Then select "TXT" as the filetype and click "Download". You'll get a plain text file with the transcription of your speech, which you can go ahead and save.
 
+Save it to the same directory where your mp3 is stored, with the same ID-as-name scheme. In the case of our episode "s01e03", the folder structure now looks like this:
+
+```plaintext
+/path/to/data/
+/path/to/data/s01e03/s01e03.mp3
+/path/to/data/s01e03/s01e03.txt
+```
+
 # Aligning the transcript
 
-# Organizing your files
+__Alignment__ is the process of taking spoken word audio and transcript of that spoken word and coming up with precise timing data for each word. We use an open-source aligner called [Gentle](https://lowerquality.com/gentle) to do this. Go to [the Gentle website](https://lowerquality.com/gentle) and download the DMG for MacOS. When you run Gentle it will give you a small prompt, and you should then click "Open in browser". This will take you to a local alignment server that Gentle runs on its own. It looks like this:
+
+![the Gentle interface](https://github.com/FeelTrainCoop/shortcut/blob/master/doc-assets/import-your-podcast/gentle.png?raw=true)
+
+Select your mp3 for your test episode, and then paste in the whole transcript from your associated `txt` file. Leave the default options unchecked and click "Align". This occurs in approximately 1x-5x real-time depending on the speed of your computer, so if you have a 60 minute episode, alignment might take ten minutes to an hour. Go have lunch or something.
+
+When the alignment process is finished, you'll get a preview page that looks like this:
+
+![the Gentle preview interface](https://github.com/FeelTrainCoop/shortcut/blob/master/doc-assets/import-your-podcast/gentle-2.png?raw=true)
+
+Left-click on the "JSON" link in the top right -- this will take you to a raw JSON rendering of all the alignment data. Save this as a `.json` file using our same ID naming scheme from above. Now your directory should look something like this:
+
+```plaintext
+/path/to/data/
+/path/to/data/s01e03/s01e03.mp3
+/path/to/data/s01e03/s01e03.txt
+/path/to/data/s01e03/s01e03.json
+```
+
+# Serving your files
+
+Serve your files from an http server. This could be anywhere (including a web host) but it needs to be CORS-enabled. If you've already got apache, nginx, or something similar installed locally, just [serve these files with CORS headers](https://enable-cors.org/server.html).
+
+If you don't already have a local dev http server, one simple way to do that is by using `http-server`, a simple http server for Node.js. Just follow these steps in the terminal:
+
+```bash
+npm install -g http-server
+cd /path/to/data/
+http-server --cors
+```
+
+This will start a CORS-enabled http server at http://localhost:8080.
+
+# Configure shortcut
+
+Open up `server/.env` and change `DATA_BUCKET` to `http://192.168.1.6:8080/`. __Make sure to include the trailing slash!__
+
+Run `npm start` to start your server back up, and then 
