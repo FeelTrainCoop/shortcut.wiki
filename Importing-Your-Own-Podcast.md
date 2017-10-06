@@ -97,6 +97,8 @@ This will start a CORS-enabled http server at http://localhost:8080.
 
 # Configure shortcut
 
+Edit `client/src/config/dev.js` and change `dataBucket` to `http://localhost:8080/`. __Make sure to include the trailing slash!__
+
 Open up `server/.env` and change `DATA_BUCKET` to `http://localhost:8080/`. __Make sure to include the trailing slash!__
 
 Run `npm start` to start your server up.
