@@ -101,5 +101,11 @@ Edit `client/src/config/dev.js` and change `dataBucket` to `http://localhost:808
 
 Open up `server/.env` and change `DATA_BUCKET` to `http://localhost:8080/`. __Make sure to include the trailing slash!__
 
-Run `npm start` to start your server up.
+Run `npm start` to start your server up. Also make sure your client is running with `npm run serve`.
+
+Go to the following URL:
+
+http://localhost:3000/api/ABC123/update/s01e03
+
+It should take up to a few minutes and then display the success message (ABC123 is your API hash. If you've already changed it, this is whatever that value is.)
 
