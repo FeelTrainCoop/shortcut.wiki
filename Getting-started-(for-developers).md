@@ -18,6 +18,8 @@ Next install [ffmpeg](http://ffmpeg.org/):
 brew install ffmpeg
 ```
 
+(__Note: this has to be ffmpeg v3.2 or higher, installed from homebrew, as we use the native aac encoding and it's pretty poor quality in lower versions.__)
+
 Now install [Node.js](https://nodejs.org/). We recommend at least version 6.0 or higher. Homebrew should give you the latest "current" build by default (`v8.6.0` as of writing this).
 
 ```bash
