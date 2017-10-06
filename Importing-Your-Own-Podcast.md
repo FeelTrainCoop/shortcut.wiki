@@ -105,9 +105,16 @@ Open up `server/.env` and change `DATA_BUCKET` to `http://localhost:8080/`. __Ma
 
 Run `npm start` to start your server up. Also make sure your client is running with `npm run serve`.
 
+# Enable the episode
+
 Go to the following URL:
 
-http://localhost:3000/api/ABC123/update/s01e03
+http://localhost:3000/api/ABC123/update/s01e03 (ABC123 is your `API_HASH` variable set in `server/.env`. If you've already changed it, simply use your new `API_HASH` value.)
 
-It should take up to a few minutes and then display the success message (ABC123 is your API hash. If you've already changed it, this is whatever that value is.)
+This is an API endpoint that will take the contents of `s01e03.json` and put it the transcript data into a format that Shortcut understands. It will also analyze the corresponding `s01e03.mp3` file and create waveform metadata. All this data will be put into a new file called `s01e03-data.json` and uploaded to s3.
 
+It should take up to a few minutes and then display the success message.
+
+# Test it out
+
+At this point you should be able to browse to http://localhost:8000, select your episode, and make some clips!
