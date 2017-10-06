@@ -85,8 +85,11 @@ http-server --cors .
 
 This will create a CORS-enabled http server at http://localhost:8080. Go to the URL now and make sure it's serving those files. 
 
-SET THE DATABUCKET ON CLIENT AND SERVER
-…we should probably unify these!
+Edit `client/src/config/dev.js` and change `dataBucket` to `http://localhost:8080/`. __Make sure to include the trailing slash!__
+
+Open up `server/.env` and change `DATA_BUCKET` to `http://localhost:8080/`. __Make sure to include the trailing slash!__
+
+Run `npm start` to start your server up. Also make sure your client is running with `npm run serve`.
 
 ## Set up your AWS S3 bucket
 
@@ -160,11 +163,11 @@ npm start
 
 Episodes need to have their waveform data pre-processed and uploaded to S3. The sample episode is ID number 580, so go to the following URL in a browser:
 
-http://localhost:3000/api/ABC123/update/580
+http://localhost:3000/api/ABC123/update/s01e01
 
-`ABC123` is the default `API_HASH` variable set in `server/.env`. `580` corresponds to the episode number. So our API for updating episodes is `${YOUR_SERVER}/api/${API_HASH}/update/${EPISODE_ID}`.
+`ABC123` is the default `API_HASH` variable set in `server/.env`. `s01e01` corresponds to the episode number. So our API endpoint for updating episodes is `${YOUR_SERVER}/api/${API_HASH}/update/${EPISODE_ID}`.
 
-Wait a while, potentially for a few minutes, for processing and uploading to occur. You'll eventually get a success message like: `{"status":"success","showNumber":"580"}`. You can test to make sure it worked by examining your S3 bucket contents. There should be a directory called "episodes" containing a file called `580-data_1507061794220.json`. (You don't need to know what's exactly in this file but it contains the metadata for your episode, the fullly timing-aligned transcript, and the waveform data.)
+Wait a while, potentially for a few minutes, for processing and uploading to occur. You'll eventually get a success message like: `{"status":"success","showNumber":"s01e01"}`. You can test to make sure it worked by examining your S3 bucket contents. There should be a directory called "episodes" containing a file called `s01e01-data.json`. (You don't need to know what's exactly in this file but it contains the metadata for your episode, the fullly timing-aligned transcript, and the waveform data.)
 
 Now your test podcast is ready to be shared via Shortcut!
 
