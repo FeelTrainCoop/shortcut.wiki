@@ -54,6 +54,33 @@ Left-click on the "JSON" link in the top right -- this will take you to a raw JS
 /path/to/data/s01e03/s01e03.json
 ```
 
+# Create the episode metadata
+
+_Note: this is labor-intensive right now in alpha. We'll soon provide a way to automate this._
+
+Open a text editor to an empty file and enter the following JSON for your test episode, with the appropriate metadata included:
+
+```json
+[
+  {
+    "number": "s01e03",
+    "description": "This is the greatest single episode of spoken word anything ever recorded.",
+    "original_air_date": "2017-07-01T00:00:00",
+    "title": "My Test Episode"
+  }
+]
+```
+
+Save this in the Shortcut data directory as `episodes.json`.  Now your directory should look like:
+
+```plaintext
+/path/to/data/
+/path/to/data/episodes.json
+/path/to/data/s01e03/s01e03.mp3
+/path/to/data/s01e03/s01e03.txt
+/path/to/data/s01e03/s01e03.json
+```
+
 # Serving your files
 
 Serve your files from an http server. This could be anywhere (including a web host) but it needs to be CORS-enabled. If you've already got apache, nginx, or something similar installed locally, just [serve these files with CORS headers](https://enable-cors.org/server.html).
@@ -70,6 +97,7 @@ This will start a CORS-enabled http server at http://localhost:8080.
 
 # Configure shortcut
 
-Open up `server/.env` and change `DATA_BUCKET` to `http://192.168.1.6:8080/`. __Make sure to include the trailing slash!__
+Open up `server/.env` and change `DATA_BUCKET` to `http://localhost:8080/`. __Make sure to include the trailing slash!__
 
-Run `npm start` to start your server back up, and then 
+Run `npm start` to start your server up.
+
