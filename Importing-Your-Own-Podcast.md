@@ -1,3 +1,5 @@
+__This guide assumes you have done all the steps in [[Getting started (for developers)]]!__
+
 Getting your own podcast content into Shortcut involves two major steps: obtaining a transcript, aligning the transcript. Along the way we'll be organizing our files and serving them on a local http server.
 
 # Get your files ready
