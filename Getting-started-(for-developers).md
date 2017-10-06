@@ -72,9 +72,18 @@ At this point you should see Shortcut running! It will have an empty “recent e
 
 ## Add the sample episode
 
-What we're going to do at this point is run you through the process of installing a sample episode that we provide. It’s really just a few sentences long but is an instructive test.
+What we're going to do at this point is run you through the process of installing a sample episode that we provide.
 
-*download instructions, run on a server, have CORS enabled*
+The sample episode is included as a ZIP file in the `doc-assets/test-assets/` directory. Or you can just [grab it directly from here](https://github.com/FeelTrainCoop/shortcut/blob/master/doc-assets/test-assets/test-assets.zip?raw=true). The episode should be unzipped into an empty directory. This directory will contain `episodes.json` and a folder called `s01e01/`, which contains a bunch of different files that comprise the transcript, the waveform data, and the audio files broken up into [HLS streaming](https://developer.apple.com/streaming/) formatted files.
+
+The data needs to be served on an http server. For now we can simply install `http-server` and run a simple CORS-enabled server right in the root directory. In your terminal, go to the path where you unzipped the files (where `episodes.json` is) and type:
+
+```bash
+npm install -g http-server
+http-server --cors .
+```
+
+This will create a CORS-enabled http server at http://localhost:8080. Go to the URL now and make sure it's serving those files. 
 
 SET THE DATABUCKET ON CLIENT AND SERVER
 …we should probably unify these!
