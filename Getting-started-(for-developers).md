@@ -91,6 +91,24 @@ The Shortcut server creates the videos and then uploads them to S3 for semi-perm
 * Click "Next" twice to get to "Set Permissions" and under "Manage public permissions" select "Grant public read access to this bucket" (videos are created and uploaded to S3, so users need to be able to download those videos)
 * Hit "Next" and then "Create Bucket"
 
+Now we'll set up CORS (cross-domain file access).
+
+* Click the "Permissions" tab
+* Click the "CORS configuration" button
+* Paste in the the following CORS configuration and hit "Save"
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+<CORSRule>
+    <AllowedOrigin>*</AllowedOrigin>
+    <AllowedMethod>GET</AllowedMethod>
+    <MaxAgeSeconds>3000</MaxAgeSeconds>
+    <AllowedHeader>*</AllowedHeader>
+</CORSRule>
+</CORSConfiguration>
+```
+
 In your `server/.env` file, put your region code and S3 bucket name in the following variables:
 
 ```bash
