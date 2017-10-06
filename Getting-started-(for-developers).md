@@ -87,10 +87,6 @@ http-server --cors .
 
 This will create a CORS-enabled http server at http://localhost:8080. Go to the URL now and make sure it's serving those files. 
 
-Edit `client/src/config/dev.js` and change `dataBucket` to `http://localhost:8080/`. __Make sure to include the trailing slash!__
-
-Open up `server/.env` and change `DATA_BUCKET` to `http://localhost:8080/`. __Make sure to include the trailing slash!__
-
 Run `npm start` to start your server up. Also make sure your client is running with `npm run serve`.
 
 ## Set up your AWS S3 bucket
