@@ -41,7 +41,7 @@ brew install pkg-config cairo libpng jpeg giflib
 Next up, grab the Shortcut project from Github!
 
 ```bash
-git clone git@github.com:FeelTrainCoop/shortcut.git
+git clone https://github.com/FeelTrainCoop/shortcut.git
 
 ```
 
