@@ -103,6 +103,7 @@ The Shortcut server creates the videos and then uploads them to S3 for semi-perm
 
 Now we'll set up CORS (cross-domain file access).
 
+* Select the bucket you just named
 * Click the "Permissions" tab
 * Click the "CORS configuration" button
 * Paste in the the following CORS configuration and hit "Save"
