@@ -106,7 +106,7 @@ Now we'll set up CORS (cross-domain file access).
 * Select the bucket you just named
 * Click the "Permissions" tab
 * Click the "CORS configuration" button
-* Paste in the the following CORS configuration and hit "Save"
+* Overwrite the example CORS configuration with the one below and hit "Save"
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
