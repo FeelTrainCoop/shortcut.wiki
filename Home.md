@@ -20,7 +20,4 @@ What you __can't__ do right now:
 
 * Bulk import a whole bunch of episodes (scripts for this coming soon)
 * Import episodes that don't have transcripts (we'll support this eventually but not immediately)
-
-## Visual Customization (aka "Skinning")
-
-Shortcut uses [Sass](http://sass-lang.com/) for its CSS source, and it's configured so you can customize its colors and images to match your branding. This is almost entirely done by editing the `src/styles/_variables.scss` file. The main documentation for this process lives in [[Skinning Shortcut|skinning shortcut]].
+* Deploy to a production server (in theory this is possible, we just don't have docs for it and haven't tested it)
