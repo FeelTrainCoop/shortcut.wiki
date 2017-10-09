@@ -1,3 +1,9 @@
-[Getting Started](https://github.com/FeelTrainCoop/shortcut/wiki/Getting-started-(for-developers))
+**Getting Started**
 
-[Import an Episode](https://github.com/FeelTrainCoop/shortcut/wiki/Importing-Your-Own-Podcast)
+[[Run It Locally|Getting-started-(for-developers)]]
+
+[[Import Your Own Episode|Importing Your Own Podcast]]
+
+**Customization**
+
+[[Skinning Shortcut]]
