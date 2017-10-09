@@ -160,7 +160,7 @@ npm start
 
 ## Pre-process your sample episode
 
-Episodes need to have their waveform data pre-processed and uploaded to S3. The sample episode is ID number 580, so go to the following URL in a browser:
+Episodes need to have their waveform data pre-processed and uploaded to S3. The sample episode is ID number s01e01, so go to the following URL in a browser:
 
 http://localhost:3000/api/ABC123/update/s01e01
 
