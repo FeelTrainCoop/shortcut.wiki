@@ -1,0 +1,1 @@
+To keep track of Shortcut and what's on the docket, check out our [Milestones page](https://github.com/FeelTrainCoop/shortcut/milestones).
