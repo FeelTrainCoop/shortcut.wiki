@@ -1,4 +1,6 @@
-# Skinning Shortcut
+## Visual Customization (aka "Skinning")
+
+Shortcut uses [Sass](http://sass-lang.com/) for its CSS source, and it's configured so you can customize its colors and images to match your branding. This is almost entirely done by editing the `src/styles/_variables.scss` file. The main documentation for this process lives in [[Skinning Shortcut|skinning shortcut]].
 
 Customizing Shortcut's colors and fonts is done through changing variables defined in [_variables.scss](https://github.com/FeelTrainCoop/shortcut/blob/master/client/src/styles/_variables.scss).
 
