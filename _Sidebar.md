@@ -7,3 +7,5 @@
 **Customization**
 
 [[Skinning Shortcut]]
+
+[[Custom Fonts]]
