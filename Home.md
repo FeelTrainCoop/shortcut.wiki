@@ -4,6 +4,8 @@ Welcome to the wiki for Shortcut!
 
 If you're reading this it's because you were invited to check out Shortcut in its pre-release phases. Shortcut is currently in Alpha and is not-quite-ready for prime time but we'd absolutely appreciate developer feedback and we wanted to give you a preview of how it all works under the hood.
 
+**By participating in our community and/or contributing to the project you agree to abide by the [[Shortcut Code of Conduct]].**
+
 ## Who is this for?
 
 Right now, this pre-release is for curious developers. If you have podcast audio you want to test with, __and you have a written transcript or are willing to create one__, then you'll be able to get Shortcut running in a local dev environment with your own podcast audio.
