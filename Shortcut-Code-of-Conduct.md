@@ -51,5 +51,4 @@ And if someone takes issue with something you said or did, resist the urge to be
 
 # Credit
 
-This is a living document that resides on the Shortcut wiki. We borrowed heavily from the Rust Code of Conduct, Stumptown Syndicate’s Citizen’s Code of Conduct, the npm Code of Conduct, and the Geek Feminism Community Anti-harassment Policy to write this document. Thank you to the leaders of those communities for carving the path and lighting the way.
-
+This is a living document that resides on the Shortcut wiki. We borrowed heavily from the [Rust Code of Conduct](https://www.rust-lang.org/en-US/conduct.html), Stumptown Syndicate’s [Citizen’s Code of Conduct](http://citizencodeofconduct.org/), the [npm Code of Conduct](https://www.npmjs.com/policies/conduct), and the [Geek Feminism Community Anti-harassment Policy](http://geekfeminism.wikia.com/wiki/Community_anti-harassment/Policy) to write this document. Thank you to the leaders of those communities for carving the path and lighting the way.
