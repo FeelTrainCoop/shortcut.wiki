@@ -10,7 +10,7 @@ Shortcut uses [ZenHub](https://github.com/marketplace/zenhub) to plan releases -
 
 All issues and pull requests get triaged by Shortcut's development team on a rolling basis and as part of building a new milestone. Triage includes adding tags to issues -- you don't have to tag issues when you create them. 
 
-Here are the tags Shortcut uses and what they mean:
+Here are the [tags](https://github.com/FeelTrainCoop/shortcut/labels) Shortcut uses and what they mean:
 
 * bug -- a behavior that isn't desirable or intended
 * duplicate -- the issue has already been reported elsewhere
