@@ -10,8 +10,18 @@
 
 [[Custom Fonts]]
 
+**Contributor Guidelines**
+
+[[How to Make a Pull Request]]
+
+[[Pull Request Style Guide]]
+
+[[Tag Style Guide]]
+
 **Nitty-Gritty**
 
 [[System Overview]]
+
+[[Release Cycle|Shortcut Release Cycle]]
 
 [[Code of Conduct|Shortcut Code of Conduct]]
