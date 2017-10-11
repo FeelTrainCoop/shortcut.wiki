@@ -8,6 +8,22 @@ We're not going to Get Into It, but GitHub's default tag colors...could be bette
 
 ## Tag Color History
 
+Here are the current Shortcut tag colors for Spring/Summer 2018:
+
+|  Tag  |  Hex  |  Color Name  |
+| ------------- | ------------- | ------------- |
+|  bug  |  #eb3c27  |  Cherry Tomato  | 
+|  duplicate  |  #afb1b4  |  Harbor Mist  |
+|  enhancement  |  #00a28a  |  Arcadia  |
+|  epic  |  #5f4b8b  |  Ultra Violet  |
+|  help wanted  |  #ead94e  |  Meadowlark  |
+|  priority: high  |  #8e3c36  |  Chili Oil  |
+| priority: low  | #e7dcd9  |  Almost Mauve  |
+| priority: medium  | #bcbddc  |  Warm Sand  |
+| question  | #0e3a53  |  Sailor Blue  |
+| task  | #d9afca  |  Pink Lavender  |
+| won't fix  | #eb9687  |  Blooming Dahlia  |
+
 Here are the Autumn/Winter 2017 Shortcut tag colors, they saved us from the default palette and thus they were beloved:
 
 |  Tag  |  Hex  |  Color Name  |
