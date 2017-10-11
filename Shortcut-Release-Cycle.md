@@ -1,5 +1,7 @@
 One of the goals of Team Shortcut is for anyone looking at the repo to be able to understand what work is being done, what is _not_ being done, and why. And thus: release cycle meta documentation.
 
+TL;DR -- if you want to see our upcoming releases, check out our [Milestones](https://github.com/FeelTrainCoop/shortcut/milestones) page and click through to open issues. If you want to see issues that are currently in the backlog or untriaged, [use this issue filter](https://github.com/FeelTrainCoop/shortcut/issues?q=is%3Aopen+is%3Aissue+no%3Amilestone). And if you have any questions, [ask away in our support chat](https://gitter.im/Shortcut-support/Lobby).
+
 ## Release Planning
 
 Shortcut uses [ZenHub](https://github.com/marketplace/zenhub) to plan releases -- it includes all of the essential project management and planning features that GitHub lacks. It also deprecates nicely, so while you'll see the occasional tag on an issue specific to ZenHub (eg: "epic"), the rest of Shortcut should remain as easy to understand as any other GitHub repo.
