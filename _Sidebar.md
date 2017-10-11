@@ -16,7 +16,7 @@
 
 [[Pull Request Style Guide]]
 
-[[Tag Style Guide]]
+[[Tag Style Guide|Shortcut Tag Style Guide]]
 
 **Nitty-Gritty**
 
