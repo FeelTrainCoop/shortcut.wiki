@@ -10,14 +10,15 @@ We're not going to Get Into It, but GitHub's default tag colors...could be bette
 
 Here are the Autumn/Winter 2017 Shortcut tag colors, they saved us from the default palette and thus they were beloved:
 
-* bug #DA413D Grenadine
-* duplicate #8E918F Neutral Gray
-* enhancement #4F84C4 Marina
-* epic #00585e Shaded Spruce
-* help wanted #88B04B Greenery
-* priority: high #756bb1 ColorBrewer color
-* priority: low #efedf5 ColorBrewer color
-* priority: medium #bcbddc ColorBrewer color
-* question #5C2C35 Tawny Port
-* task #EBCED5 Ballet Slipper
-* won't fix #C68F65 Butterum
+| Tag  | Color Hex || Color Name  |
+| bug | #DA413D || Grenadine  | 
+| duplicate  | #8E918F  |  Neutral Gray  |
+|  enhancement  |  #4F84C4  |  Marina  |
+|  epic  |  #00585e  |  Shaded Spruce  |
+|  help wanted  |  #88B04B  |  Greenery  |
+|  priority: high  |  #756bb1  |  ColorBrewer color  |
+| priority: low  | #efedf5 ColorBrewer color  |
+| priority: medium  | #bcbddc ColorBrewer color  |
+| question  | #5C2C35  |  Tawny Port  |
+| task  | #EBCED5  |  Ballet Slipper  |
+| won't fix  | #C68F65  |  Butterum  |
