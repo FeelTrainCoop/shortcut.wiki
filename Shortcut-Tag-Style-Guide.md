@@ -1,4 +1,4 @@
-This page is mostly an explanation for why Shortcut's tag colors change seasonally.
+This page is mostly an explanation for why Shortcut's [tag](https://github.com/FeelTrainCoop/shortcut/labels) colors change seasonally.
 
 ## A Tiny Bit of Theory
 
@@ -8,7 +8,7 @@ We're not going to Get Into It, but GitHub's default tag colors...could be bette
 
 ## Tag Color History
 
-Here are the current Shortcut tag colors for Spring/Summer 2018:
+Here are the current [Shortcut tag colors](https://github.com/FeelTrainCoop/shortcut/labels) for Spring/Summer 2018:
 
 |  Tag  |  Hex  |  Color Name  |
 | ------------- | ------------- | ------------- |
