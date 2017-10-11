@@ -1,1 +1,0 @@
-This is a place-holder page (for now) that will shortly grow into a page explaining how to make a pull request for Shortcut.
