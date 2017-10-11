@@ -6,8 +6,22 @@ Shortcut uses [ZenHub](https://github.com/marketplace/zenhub) to plan releases -
 
 ## Triage
 
-All issues and pull requests get triaged by Shortcut's development team on a rolling basis and as part of building a new milestone. Triage includes adding tags to issues -- you don't need to tag issues when you create them. 
+All issues and pull requests get triaged by Shortcut's development team on a rolling basis and as part of building a new milestone. Triage includes adding tags to issues -- you don't have to tag issues when you create them. 
+
+Here are the tags Shortcut uses and what they mean:
+
+* bug -- a behavior that isn't desirable or intended
+* duplicate -- the issue has already been reported elsewhere
+* enhancement -- adding functionality to Shortcut
+* epic -- this is a ZenHub thing, it clusters issues together, please ignore it
+* help wanted -- the issue requires assistance
+* priority: high -- should get attention very soon
+* priority: low -- can be worked on at any time
+* priority: medium -- an issue of average urgency
+* question -- the issue is asking a question
+* task -- the issue is a task
+* won't fix -- an issue that won't be fixed
 
 ## Milestones
 
-Shortcut uses GitHub's "milestone" feature to make visible chunks of development time aka a "release". If you like using Agile terminology, these would be called "sprints". Generally the milestones are 2 weeks long. (ZenHub's "story points" feature, using points as hours of estimated work, is part of determining how much work is getting scheduled.) All milestones have due dates, because this isn't a hobby.
+Shortcut uses GitHub's [Milestone](https://github.com/FeelTrainCoop/shortcut/milestones) feature to make visible chunks of development time aka a "release". If you like using Agile terminology, these would be called "sprints". Generally the milestones are 2 weeks long. (ZenHub's "story points" feature, using points as hours of estimated work, is part of determining how much work is getting scheduled.) All milestones have due dates, because this isn't a hobby. And again, to see a list of all current and planned milestones for Shortcut, [go here](https://github.com/FeelTrainCoop/shortcut/milestones).
