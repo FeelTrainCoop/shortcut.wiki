@@ -12,8 +12,6 @@
 
 **Contributor Guidelines**
 
-[[How to Make a Pull Request]]
-
 [[Pull Request Style Guide]]
 
 [[Tag Style Guide|Shortcut Tag Style Guide]]
