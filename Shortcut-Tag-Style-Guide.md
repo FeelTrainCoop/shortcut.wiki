@@ -18,8 +18,8 @@ Here are the Autumn/Winter 2017 Shortcut tag colors, they saved us from the defa
 |  epic  |  #00585e  |  Shaded Spruce  |
 |  help wanted  |  #88B04B  |  Greenery  |
 |  priority: high  |  #756bb1  |  ColorBrewer color  |
-| priority: low  | #efedf5 ColorBrewer color  |
-| priority: medium  | #bcbddc ColorBrewer color  |
+| priority: low  | #efedf5  |  ColorBrewer color  |
+| priority: medium  | #bcbddc  |  ColorBrewer color  |
 | question  | #5C2C35  |  Tawny Port  |
 | task  | #EBCED5  |  Ballet Slipper  |
 | won't fix  | #C68F65  |  Butterum  |
