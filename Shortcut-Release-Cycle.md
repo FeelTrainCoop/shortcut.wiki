@@ -20,7 +20,6 @@ Here are the [tags](https://github.com/FeelTrainCoop/shortcut/labels) Shortcut u
 * priority: high -- should get attention very soon
 * priority: low -- can be worked on at any time
 * priority: medium -- an issue of average urgency
-* question -- the issue is asking a question
 * task -- the issue is a task
 * won't fix -- an issue that won't be fixed
 
