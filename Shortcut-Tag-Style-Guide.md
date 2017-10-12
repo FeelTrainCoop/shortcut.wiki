@@ -20,9 +20,8 @@ Here are the current [Shortcut tag colors](https://github.com/FeelTrainCoop/shor
 |  priority: high  |  #8e3c36  |  Chili Oil  |
 | priority: low  | #e7dcd9  |  Almost Mauve  |
 | priority: medium  | #bcbddc  |  Warm Sand  |
-| question  | #0e3a53  |  Sailor Blue  |
 | task  | #d9afca  |  Pink Lavender  |
-| won't fix  | #eb9687  |  Blooming Dahlia  |
+| won't fix  | #0e3a53  |  Sailor Blue  |
 
 Here are the Autumn/Winter 2017 Shortcut tag colors, they saved us from the default palette and thus they were beloved:
 
@@ -36,6 +35,5 @@ Here are the Autumn/Winter 2017 Shortcut tag colors, they saved us from the defa
 |  priority: high  |  #756bb1  |  ColorBrewer color  |
 | priority: low  | #efedf5  |  ColorBrewer color  |
 | priority: medium  | #bcbddc  |  ColorBrewer color  |
-| question  | #5C2C35  |  Tawny Port  |
 | task  | #EBCED5  |  Ballet Slipper  |
 | won't fix  | #C68F65  |  Butterum  |
