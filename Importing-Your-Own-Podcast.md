@@ -10,7 +10,7 @@ Pick an episode of your podcast that you want to test Shortcut with and decide o
 
 Create a subdirectory in your Shortcut data directory with the same name as the ID of the episode.  Grab the mp3 of the episode (convert it to mp3 if it's in another format) and put it in that new directory. Make sure the mp3 file has the same name as the ID, too.
 
-Let's say your episode is "s01e03". At this point you should have a folder structure like this:
+Let's say your episode ID is "s01e03". At this point you should have a folder structure like this:
 
 ```plaintext
 /path/to/data/
