@@ -1,1 +1,1 @@
-Right now you have to edit some hard-coded HTML [in the Main component](https://github.com/FeelTrainCoop/shortcut/blob/master/client/src/components/Main.js) in order to edit the About page. This will be a lot better. You can track progress in issue #59.
+Right now you have to edit some hard-coded HTML [in the Main component](https://github.com/FeelTrainCoop/shortcut/blob/master/client/src/components/Main.js) in order to edit the About page. This will be a lot better. You can track progress in [issue #59](https://github.com/FeelTrainCoop/shortcut/issues/59).
