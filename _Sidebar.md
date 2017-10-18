@@ -10,6 +10,8 @@
 
 [[Custom Fonts]]
 
+[[Custom About Page]]
+
 **Contributor Guidelines**
 
 [[Pull Request Style Guide]]
