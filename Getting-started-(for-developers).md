@@ -186,7 +186,27 @@ In order to enable direct sharing to Twitter and Facebook, you'll need to regist
 
 ### Setting up Twitter sharing
 
-TODO
+To register your application with Twitter, you'll need to have that application tied to a specific Twitter account. It might make sense to use the Twitter account of your podcast, or your personal Twitter account, or to create a new, one-off Twitter account. _Note: you won't be posting things directly to this Twitter account. Twitter just needs you to be logged in as a user in order to register an app._
+
+While logged in as the account you want tied to the app, go to this page:
+
+https://apps.twitter.com/app/new
+
+Once you're there, fill in the required fields: name, description, website. These are the fields that will show when a user eventually clicks through to grant your application permission to post on their behalf, so you'll want to make sure it's "customer-facing" like the name of your podcast and not `testapp744` or whatever. Also you must set the callback URL to `YOUR_SERVER/auth/twitter/callback`, replacing `YOUR_SERVER` with the details for your Shortcut server, including the port. Do the captcha and submit.
+
+> __A Note About The Callback URL__ &mdash; _If you're simply testing on localhost, putting in `localhost:3000` will suffice for now, since this will ultimately just be a browser redirect from the user auth page that will work on your own machine. For others on your network to test it, you could put your internally-accessible IP/port. For the general public or people outside your network to use this, you'll need to point it to a public-facing server._ 
+
+Next you'll see a screen with a "Details" tab. Click on the "Settings" tab and under "Application Type" choose "Read and Write", then hit the update button at the bottom.
+
+Then go to the Keys and Access Tokens tab, and at the bottom click "create my access token". Nothing might happen immediately. Wait a minute and reload the page. then there should be "access token" and "access token secret", which are both long strings of letters and numbers.
+
+At this point you'll have four long strings: your consumer key, consumer secret, application key, and application secret. Put these in your `server/.env` file:
+
+```bash
+TWITTER_KEY=XXXXXYYYYYYZZZZZZZ
+TWITTER_SECRET=AAAAAAABBBBBBBBBBCCCCCCCDDDDDDDD
+TWITTER_CALLBACK=/auth/twitter/callback
+```
 
 ### Setting up Facebook sharing
 
