@@ -12,6 +12,12 @@ Customizing Shortcut's colors and fonts is done through changing variables defin
 
 ![A diagram of Sass variables for the clipping and preview page.](https://github.com/FeelTrainCoop/shortcut/blob/master/doc-assets/skinning/Clipping.png)
 
+## Animation customization
+
+You can create your own footer by editing [the blank/transparent PNG provided](https://github.com/FeelTrainCoop/shortcut/blob/master/client/src/images/animation-footer.png) (or provide your own 400x86 transparent PNG).
+
+See the "Animation properties" section below for information on changing animation colors.
+
 ## Reference
 
 **$body-font-family**: Font family for the episode descriptions on the landing page.
@@ -55,18 +61,6 @@ Customizing Shortcut's colors and fonts is done through changing variables defin
  
 **$break-h-s**:
  
-**$anim-color-N**: The background color of the Nth available animation theme (N = 1, 2, 3, or 4).
-
-**$anim-color-highlight-N**: The highlighted text color of the Nth available animation theme (N = 1, 2, 3, or 4). 
-
-**$anim-color-wave-N**: The wave color of the Nth available animation theme (N = 1, 2, 3, or 4).
- 
-**$anim-font-family**: The font that the animation renders dynamic text in.
- 
-**$anim-font-family-episode-number**: The font that the animation renders the episode number in.
- 
-**$anim-footer-image**: The footer image. Must point to a 400x80 pixel transparent PNG.
- 
 **$previewcontainer-height**:
  
 **$preview-video-width**:
@@ -89,3 +83,17 @@ Customizing Shortcut's colors and fonts is done through changing variables defin
 
 **$transcript-line-height**: Line height of the transcript text.
 
+### Animation properties
+
+**$anim-color-N**: The background color of the Nth available animation theme (N = 1, 2, 3, or 4).
+
+**$anim-color-highlight-N**: The highlighted text color of the Nth available animation theme (N = 1, 2, 3, or 4). 
+
+**$anim-color-wave-N**: The wave color of the Nth available animation theme (N = 1, 2, 3, or 4).
+ 
+**$anim-font-family**: The font that the animation renders dynamic text in.
+ 
+**$anim-font-family-episode-number**: The font that the animation renders the episode number in.
+ 
+**$anim-footer-image**: The footer image. Must point to a 400x80 pixel transparent PNG.
+ 
