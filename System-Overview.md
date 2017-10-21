@@ -1,4 +1,4 @@
-Shortcut is comprised of a client and a server. These are managed as separate npm projects in the `client/` and `server/` directories.
+Shortcut is comprised of a client and a server. These are managed as separate npm projects in the `client/` and `server/` directories. (_Note: This is largely a relic of when these were completely separate git repos, and it means we have different `package.json` files for each repo and also some duplication between configuration files. A short-term goal for the project is to consolidate all this stuff and reduce duplication._)
 
 # Technologies used
 
