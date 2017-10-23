@@ -83,6 +83,30 @@ Save this in the Shortcut data directory as `episodes.json`.  Now your directory
 /path/to/data/s01e03/s01e03.json
 ```
 
+# Converting your episode to HLS format
+
+We use the [HLS streaming audio format](https://developer.apple.com/streaming/) to enable Shortcut to work well in mobile web browsers. So we need to convert each episode to HLS. In the command line, in the directory where your episode's mp3 file lives, run the following ffmpeg command, replacing `s01e03` with whatever your episode ID is:
+
+```bash
+ffmpeg -i s01e03.mp3 -profile:v baseline -level 3.0 -start_number 0 -hls_time 10 -hls_list_size 0 -hls_segment_filename 's01e03%03d.ts' -f hls s01e03.m3u8
+```
+
+This will create many *.ts files (ten second audio chunks that get streamed) and a `s01e03.m3u8` file that contains the metadata for all the streaming (what order to play the chunks in, etc). Your directory structure should now look something like:
+
+
+```plaintext
+/path/to/data/
+/path/to/data/episodes.json
+/path/to/data/s01e03/s01e03.mp3
+/path/to/data/s01e03/s01e03.m3u8
+/path/to/data/s01e03/s01e03.txt
+/path/to/data/s01e03/s01e03.json
+/path/to/data/s01e03/s01e03000.ts
+/path/to/data/s01e03/s01e03001.ts
+/path/to/data/s01e03/s01e03002.ts
+...(etc)
+```
+
 # Serving your files
 
 Serve your files from an http server. This could be anywhere (including a web host) but it needs to be CORS-enabled. If you've already got apache, nginx, or something similar installed locally, just [serve these files with CORS headers](https://enable-cors.org/server.html).
