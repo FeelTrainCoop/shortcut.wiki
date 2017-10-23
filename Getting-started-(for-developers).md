@@ -176,7 +176,7 @@ Make sure you're running both the Shortcut server (`npm start` in the server dir
 
 The server runs on `localhost:3000` and the dev client runs on `localhost:8000` -- go to http://localhost:8000 now and you should see a landing page that looks like this:
 
-(TODO: picture of landing page once the test episode data is created)
+![the landing page](https://github.com/FeelTrainCoop/shortcut/blob/master/doc-assets/getting-started/landing-page.png?raw=true)
 
 Click on the episode, select some text to share, click "Next", and you should have a playable, downloadable, shareable MP4 clip!
 
