@@ -54,10 +54,17 @@ cd ../server
 npm install
 ```
 
-Copy our environment variable template file to the real environment variable file that the server will use, then start the server:
+Copy our various template files for customizing to the real filenames accessed by Shortcut (this is to prevent checking in things like passwords or custom assets). Go back to your root Shortcut directory and run our setup script.
 
 ```bash
-cp .env-template .env
+cp ../
+./setup.sh
+```
+
+Now start the Shortcut application server:
+
+```bash
+cd server/
 npm start
 ```
 
@@ -127,7 +134,7 @@ AWS_REGION=your-region-code
 AWS_S3_BUCKET_NAME=your-bucket-name
 ```
 
-Next in your `client/src/config` directory, run the `setup.sh` script, which will copy all the (version controlled) `.js.template` files to `.js` files (which are untracked via `.gitignore`). Edit `base.js` and similarly fill in your AWS region and S3 bucket name.
+Next in your `client/src/config` directory, edit `base.js` and similarly fill in your AWS region and S3 bucket name.
 
 ```javascript
 'use strict';
