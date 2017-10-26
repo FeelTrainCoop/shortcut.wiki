@@ -57,7 +57,7 @@ npm install
 Copy our various template files for customizing to the real filenames accessed by Shortcut (this is to prevent checking in things like passwords or custom assets). Go back to your root Shortcut directory and run our setup script.
 
 ```bash
-cp ../
+cd ../
 ./setup.sh
 ```
 
