@@ -54,7 +54,7 @@ cd ../server
 npm install
 ```
 
-Copy our various template files for customizing to the real filenames accessed by Shortcut (this is to prevent checking in things like passwords or custom assets). Go back to your root Shortcut directory and run our setup script.
+For the next step we'll copy our various template files (which are checked in to git) for customizing to the real filenames accessed by Shortcut (which are `.gitignored` since these contain passwords, custom assets, etc). Go back to your root Shortcut directory and run our setup script:
 
 ```bash
 cd ../
