@@ -36,3 +36,31 @@ If you go to your new IP in a web browser window, you should see this:
 
 ![The default, unskinned Shortcut application.](https://github.com/FeelTrainCoop/shortcut/blob/master/doc-assets/aws-guide/first-screen.png)
 
+# Configuring Shortcut
+
+Not so fast though! That's just the static Apache files serving from `/var/www/html`. What we need to do now is get Shortcut up and running for real. First , `ssh` to your EC2 instance (it'll be as user `ubuntu` since that's the default username for an EC2 Ubuntu instance).
+
+First things first: be a good sysadmin and update the OS!
+
+```bash
+sudo apt update && sudo apt upgrade -y
+```
+
+Then install the Node.js dependencies for the client and server:
+
+```bash
+cd shortcut/client/
+npm install
+cd ../server
+npm install
+```
+
+Next we'll run a bash script that copies template configuration files (which are checked in to git with placeholder data) to the real production configuration files (which are ignored by git for security). Go back to your root Shortcut directory and run our setup script:
+
+```bash
+cd ../
+./setup.sh
+```
+
+You should see some messages saying that a number of different files were created.
+
