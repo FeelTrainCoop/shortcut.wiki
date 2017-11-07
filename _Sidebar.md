@@ -4,6 +4,8 @@
 
 [[Import Your Own Episode|Importing Your Own Podcast]]
 
+[[AWS Deployment Guide]]
+
 **Customization**
 
 [[Skinning Shortcut]]
