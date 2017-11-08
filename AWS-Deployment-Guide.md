@@ -53,10 +53,17 @@ First things first: be a good sysadmin and update the OS!
 sudo apt update && sudo apt upgrade -y
 ```
 
+Next pull the latest Shortcut release from the `master` branch:
+
+```bash
+cd shortcut/
+git pull origin master
+```
+
 Then install the Node.js dependencies for the client and server:
 
 ```bash
-cd shortcut/client/
+cd client/
 npm install
 cd ../server
 npm install
@@ -218,3 +225,61 @@ Now we restart the Shortcut application server to use all these new settings.
 sudo systemctl restart shortcut.service
 ```
 # Configure, build, and deploy the client
+
+The Shortcut client is the portion of the software served as static assets to a user's web browser. In this portion of the tutorial we're going to configure it to match our server settings above, run a webpack build to generate the newly configured static assets, and then deploy those assets to our Apache public directory.
+
+## Configure the client
+
+Open `client/src/config/base.js` in a text editor and update the following variables:
+
+* `parentSiteName` - the human-language name of the parent podcast website. `'My Awesome Podcast'` or similar.
+* `parentSiteUrl` - the url of the parent podcast website, i.e., `'https://www.myawesomepodcast.com'`
+* `tagline` - a short phrase that will appear on the front page of the Shortcut site under your podcast logo. Set to an empty string to leave blank.
+* `s3Region` - your Amazon S3 region you set up above. Will be something like `'us-west-2'`
+* `s3Bucket` - the name of your S3 bucket
+
+Open `client/src/config/dist.js` in a text editor and replace every instance of "localhost" with your EC2 IP or host name. So for example, if you're hosting at `https://shortcut.example.com`, it should look like this:
+
+```javascript
+let config = {
+  appEnv: 'dist',
+  authServer: 'http://shortcut.example.com:3000',
+  authServerSsl: 'https://shortcut.example.com:8443',
+  apiEndpoint: 'http://shortcut.example.com:3000',
+  apiEndpointSsl: 'https://shortcut.example.com:8443',
+  dataBucket: 'http://shortcut.example.com:8080/',
+};
+```
+
+Make sure to leave all the port designations in tact!
+
+Next, replace `client/src/images/logo.png` with your podcast logo, and `client/src/images/animation-footer.png` with a 400x86 watermark footer, if you so wish (it's a blank transparent image by default).
+
+If you'd like to edit the default color palette, you can now edit `client/src/styles/_variables.scss` as described in [[Skinning Shortcut]]. (Try updating `$primary-color` to `red` if you want to test out and see a major change.)
+
+## Build the client
+
+Shortcut uses [webpack](https://webpack.js.org/) to bundle a complex set of dependencies into a small number of highly optimized assets. This maximizes performance, but does introduce some overhead. We thought it was worth it for this project.
+
+To build the client, make sure you're in the client directory and then run `npm run dist`:
+
+```bash
+cd ~/shortcut/client
+npm run dist
+```
+
+This step might take up to a minute. If you've done everything right you should see a bunch of log messages but no error messages.
+
+## Deploy the client
+
+Next run the helper script we've provided in the `client/` directory:
+
+```bash
+./deploy.sh
+```
+
+This copies all the webpack-built files (which live in `client/dist/`) over to `/var/www/html/`, our Apache public directory. If all goes well you should see a `Copied files to Apache public directory!` message.
+
+# Test it out
+
+At this point, you should be fully deployed! Go to your IP or hostname in a web browser and you should see your episodes listed and they should be fully browsable and clippable!
