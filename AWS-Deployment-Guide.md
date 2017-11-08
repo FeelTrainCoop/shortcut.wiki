@@ -191,7 +191,30 @@ The `DATA_BUCKET` variable points the server to the location of your media files
 DATA_BUCKET=https://s3-[YOUR_S3_REGION].amazonaws.com/[YOUR-BUCKET-NAME]/
 ```
 
+## Process all of your episodes
+
+Assuming all your media is in place on S3, you can run the following utility script to enable all of your episodes for viewing:
+
+```bash
+cd ~/shortcut/server/
+node update-all-episodes.js
+```
+
+If you only want to individually enable certain episodes, just send a GET request to this URL for each episode you want to update:
+
+`http://YOUR_SERVER:3000/api/API_HASH/update/EPISODE_ID`
+
+It should take about 30 seconds for an episode to process.
+
 ## Configure social media credentials
 
 Follow the instructions in [[Getting started (for developers)]] in the [Set up social media sharing](https://github.com/FeelTrainCoop/shortcut/wiki/Getting-started-%28for-developers%29#set-up-social-media-sharing) section to get your Twitter and Facebook application keys.
 
+## Restart the server
+
+Now we restart the Shortcut application server to use all these new settings.
+
+```bash
+sudo systemctl restart shortcut.service
+```
+# Configure, build, and deploy the client
