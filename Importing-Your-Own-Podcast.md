@@ -83,7 +83,7 @@ Save this in the Shortcut data directory as `episodes.json`.  Now your directory
 /path/to/data/s01e03/s01e03.json
 ```
 
-# Converting your episode to HLS format
+# Convert your episode to HLS format
 
 We use the [HLS streaming audio format](https://developer.apple.com/streaming/) to enable Shortcut to work well in mobile web browsers. So we need to convert each episode to HLS. In the command line, in the directory where your episode's mp3 file lives, run the following ffmpeg command, replacing `s01e03` with whatever your episode ID is:
 
