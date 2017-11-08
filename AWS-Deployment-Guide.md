@@ -120,32 +120,7 @@ Now we'll set up CORS (cross-domain file access).
 </CORSConfiguration>
 ```
 
-In your `server/.env` file, put your region code and S3 bucket name in the following variables:
-
-```bash
-AWS_REGION=your-region-code
-AWS_S3_BUCKET_NAME=your-bucket-name
-```
-
-Next in your `client/src/config` directory, edit `base.js` and similarly fill in your AWS region and S3 bucket name.
-
-```javascript
-'use strict';
-
-// Settings configured here will be merged into the final config object.
-export default {
-  parentSiteName: 'YOUR WEBSITE',
-  parentSiteUrl: 'https://example.com',
-  maxClipSeconds: 30,
-  minClipSeconds: 0.51,
-  analyticsPropertyId: '',
-  s3Region: 'your-region-code',
-  s3Bucket: 'your-bucket-name',
-  episodesWithProblems: []
-}
-```
-
-If you're having trouble finding your region code, just look at the browser URL when you're viewing your S3 bucket in the console. It'll look something like `https://s3.console.aws.amazon.com/s3/buckets/your-bucket-name/?region=your-region-code&tab=overview`, so you can just grab the region code from there.
+Save that and now you should be good to go!
 
 Next, we need to give Shortcut programmatic write access to this bucket. We'll do this the way Amazon suggests, which is to create an IAM user just for Shortcut.
 
