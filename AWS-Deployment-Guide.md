@@ -36,9 +36,16 @@ If you go to your new IP in a web browser window, you should see this:
 
 ![The default, unskinned Shortcut application.](https://github.com/FeelTrainCoop/shortcut/blob/master/doc-assets/aws-guide/first-screen.png)
 
-# Configuring Shortcut
+# Configure DNS and HTTPS
 
-Not so fast though! That's just the static Apache files serving from `/var/www/html`. What we need to do now is get Shortcut up and running for real. First , `ssh` to your EC2 instance (it'll be as user `ubuntu` since that's the default username for an EC2 Ubuntu instance).
+At this point in the tutorial, we have a static IP and Apache is serving via HTTP. But you probably don't want to serve Shortcut off `http://123.45.67.890`! More likely you want to serve it off a subdomain like `https://shortcut.mypodcastwebsite.com`, which will require configuring DNS and HTTPS. The extremely short version of this is:
+
+* Go to your DNS provider and set an A record for the subdomain you want, and point it to the Elastic IP address you assigned above. This will create the subdomain.
+* Set up SSL/HTTPS on the Apache server. [Here's a good tutorial](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04). Once this is set up, you need to take note of where your SSL key and cert are stored for the next step.
+
+# Configure and run Shortcut
+
+Things are looking pretty good right now, but Shortcut still isn't actually running. We're serving some default static files from `/var/www/html`, but the Shortcut server isn't running and there are no podcast files or anything. What we need to do now is get Shortcut up and running for real. Go ahead and `ssh` to your EC2 instance (it'll be as user `ubuntu` since that's the default username for an EC2 Ubuntu instance).
 
 First things first: be a good sysadmin and update the OS!
 
@@ -63,4 +70,128 @@ cd ../
 ```
 
 You should see some messages saying that a number of different files were created.
+
+The different configuration files are as follows:
+
+* `server/.env` contains all variables related to social media authentication, as well as AWS and Cloudfront credentials, SSL key locations for serving over https, and a few other basic configuration items
+* `client/src/config/base.js` lets you configure some of the menus and titles, set the min/max length for a Shortcut clip, specify a Google Analytics ID if you have one, and set your S3 bucket info
+* `client/src/config/dev.js` contains configurations specifically for a development environment. In most cases these should stay at their default values. At any rate, this isn't terribly relevant to a production deployment.
+ * `client/src/config/dist.js` is the config file for a distribution (production) environment. Here we point the production client to the location of our authentication server, shortcut API endpoint, and media and transcript files
+ * `client/src/images/logo.png` can be replaced with your podcast logo in PNG format
+ * `client/src/images/animation-footer.png` is a 400x86 pixel transparent PNG that gets superimposed on the bottom of any generated clips as a watermark
+ * `client/src/styles/_variables.scss` contains the SCSS variables that let us configure what the website looks like. See [[Skinning Shortcut]] for details.
+* `client/src/styles/Custom.scss` is a file where you can put any custom CSS overrides you want. By default it contains the `hero-space` class configuration for the front page as an example. You can reference variables from the `_variables.scss` file here as well.
+
+## Set up your AWS S3 bucket
+
+The Shortcut server creates the videos and then uploads them to S3 for semi-permanent storage and access. We recommend also using S3 to serve your basic media assets as well. If you already set up S3 when you were getting your local environment working, these steps should be familiar. We recommend doing them again anyway, setting up a separate S3 bucket for production.
+
+* Log in to AWS
+* Go to [your S3 dashboard](https://s3.console.aws.amazon.com/s3/).
+* Click "Create Bucket"
+* Name it something like `shortcut-my-project-production`
+* Select a region, ideally one geographically close to most of your listeners
+* Click "Next" twice to get to "Set Permissions" and under "Manage public permissions" select "Grant public read access to this bucket" (videos are created and uploaded to S3, so users need to be able to download those videos)
+* Hit "Next" and then "Create Bucket"
+
+Now we'll set up CORS (cross-domain file access).
+
+* Select the bucket you just named
+* Click the "Permissions" tab
+* Click the "CORS configuration" button
+* Overwrite the example CORS configuration with the one below and hit "Save"
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+<CORSRule>
+    <AllowedOrigin>*</AllowedOrigin>
+    <AllowedMethod>GET</AllowedMethod>
+    <MaxAgeSeconds>3000</MaxAgeSeconds>
+    <AllowedHeader>*</AllowedHeader>
+</CORSRule>
+</CORSConfiguration>
+```
+
+In your `server/.env` file, put your region code and S3 bucket name in the following variables:
+
+```bash
+AWS_REGION=your-region-code
+AWS_S3_BUCKET_NAME=your-bucket-name
+```
+
+Next in your `client/src/config` directory, edit `base.js` and similarly fill in your AWS region and S3 bucket name.
+
+```javascript
+'use strict';
+
+// Settings configured here will be merged into the final config object.
+export default {
+  parentSiteName: 'YOUR WEBSITE',
+  parentSiteUrl: 'https://example.com',
+  maxClipSeconds: 30,
+  minClipSeconds: 0.51,
+  analyticsPropertyId: '',
+  s3Region: 'your-region-code',
+  s3Bucket: 'your-bucket-name',
+  episodesWithProblems: []
+}
+```
+
+If you're having trouble finding your region code, just look at the browser URL when you're viewing your S3 bucket in the console. It'll look something like `https://s3.console.aws.amazon.com/s3/buckets/your-bucket-name/?region=your-region-code&tab=overview`, so you can just grab the region code from there.
+
+Next, we need to give Shortcut programmatic write access to this bucket. We'll do this the way Amazon suggests, which is to create an IAM user just for Shortcut.
+
+* Go to [your IAM dashboard](https://console.aws.amazon.com/iam/).
+* Click "Users" in the left-hand menu
+* Click "Add User" at the top
+* Enter a user name
+* Select "Programmatic access" under "Access type" and hit "Next"
+* Select "Create Group"
+* Enter a group name ("s3-full-access" is fine)
+* Scroll down (or use the search filter) and find "AmazonS3FullAccess" and tick the box
+![A screenshot of this portion of the S3 user interface.](https://raw.githubusercontent.com/FeelTrainCoop/shortcut/master/doc-assets/getting-started/group-permissions.png?token=AAQQ1gPN6WVtw6ALeddPOiKTCxjoMoH-ks5Z3SaDwA%3D%3D)
+* Click "Create Group"
+* Ensure that your new group is selected in the group selection dialog, then click "Next: Review"
+* Click "Create User"
+
+Now you should see an access key and a secret key (the secret key needs to be revealed by clicking "Show"). Copy both of those values and put them in your `server/.env` file as 
+
+```bash
+AWS_ACCESS_KEY_ID=your-access-key
+AWS_SECRET_ACCESS_KEY=your-secret-access-key
+```
+
+## Put your media files on S3
+
+Prep your media files following the instructions in [[Importing Your Own Podcast]] under [Create the episode metadata](https://github.com/FeelTrainCoop/shortcut/wiki/Importing-Your-Own-Podcast#create-the-episode-metadata) and [Convert your episode to HLS format](https://github.com/FeelTrainCoop/shortcut/wiki/Importing-Your-Own-Podcast#convert-your-episode-to-hls-format). On your local machine you  should have the following files in some working directory, with an `episodes.json` file containing metadata on your episodes and one subdirectory for each episode (`s01e03` here is an example unique episode id).
+
+```bash
+/path/to/data/
+/path/to/data/episodes.json
+/path/to/data/s01e03/s01e03.mp3
+/path/to/data/s01e03/s01e03.m3u8
+/path/to/data/s01e03/s01e03.txt
+/path/to/data/s01e03/s01e03.json
+/path/to/data/s01e03/s01e03000.ts
+/path/to/data/s01e03/s01e03001.ts
+/path/to/data/s01e03/s01e03002.ts
+...(etc)
+```
+
+Upload `episodes.json` and each episode subdirectory to the root of your S3 bucket.
+
+## Configure your API hash and data bucket
+
+The `API_HASH` variable is an arbitrary string for access to the private API you'll use to update and add new episodes to Shortcut. This is never accessed from the client and should be treated like a password. (In production you'll make GET requests to a url like `https://shortcut.mypodcastwebsite.com/api/API_HASH/update/EPISODE_ID` to add new episodes.) Set this to a long, URL-safe string (Ubuntu's `uuidgen` program is a great choice to generate this).
+
+The `DATA_BUCKET` variable points the server to the location of your media files. We just configured this to be the root of your S3 bucket, so add that here:
+
+```bash
+DATA_BUCKET=https://s3-[YOUR_S3_REGION].amazonaws.com/[YOUR-BUCKET-NAME]/
+```
+
+## Configure social media credentials
+
+Follow the instructions in [[Getting started (for developers)]] in the [Set up social media sharing](https://github.com/FeelTrainCoop/shortcut/wiki/Getting-started-%28for-developers%29#set-up-social-media-sharing) section to get your Twitter and Facebook application keys.
 
