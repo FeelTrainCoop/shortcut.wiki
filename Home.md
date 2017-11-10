@@ -6,7 +6,7 @@ Welcome to the wiki for Shortcut!
 
 ## What is Shortcut?
 
-TODO
+Shortcut is a web app that lets you quickly and easily turn your favorite podcast moments into personalized, animated, and transcribed videos that can be downloaded and shared to social media with just one click. 
 
 ## Who is this for?
 
