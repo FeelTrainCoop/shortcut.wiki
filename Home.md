@@ -2,7 +2,7 @@
 
 Welcome to the wiki for Shortcut!
 
-**By participating in our community and/or contributing to the project you agree to abide by the [[Shortcut Code of Conduct]].**
+**By participating in our community and/or contributing to the project you agree to abide by the [[Shortcut Code of Conduct]].** This project is licensed under the [GNU General Public License 3.0](https://www.gnu.org/licenses/quick-guide-gplv3.en.html). Contributors retain copyright of their contributions.
 
 ## What is Shortcut?
 
