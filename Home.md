@@ -10,7 +10,7 @@ Shortcut is a web app that lets you quickly and easily turn your favorite podcas
 
 ## Who is this for?
 
-TODO
+Shortcut is designed to be used with audio archives that have transcripts. In the documentation, we recommend inexpensive and relatively painless ways for you to generate transcripts if you don't have them already, but you're going to need them one way or another to get Shortcut to work for you.
 
 As of right now, you should be able to:
 
