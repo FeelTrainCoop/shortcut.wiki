@@ -54,7 +54,7 @@ cd ../server
 npm install
 ```
 
-For the next step we'll run a bash script that copies template configuration files (which are checked in to git with placeholder data) to the real production configuration files (which are ignored by git for security). Go back to your root Shortcut directory and run our setup script. Go back to your root Shortcut directory and run our setup script:
+For the next step we'll run a bash script that copies template configuration files (which are checked in to git with placeholder data) to the real production configuration files (which are ignored by git for security). Go back to your root Shortcut directory and run our setup script:
 
 ```bash
 cd ../
@@ -71,7 +71,7 @@ npm start
 Open a new terminal window/tab and go to the Shortcut client directory and run the local webpack-driven development server.
 
 ```bash
-cd ../client
+cd ~/shortcut/client
 npm run serve
 ```
 
