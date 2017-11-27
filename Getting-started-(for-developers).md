@@ -2,7 +2,7 @@ If you're looking at this page it's because you're a developer and you're intere
 
 Right now, we have instructions for getting this environment set up on MacOS. In the future we'll have Linux and Windows guides as well.
 
-# Running locally on MacOS
+# Running locally on macOS
 
 First, we recommend you [install Homebrew](https://brew.sh/) as this makes installing dependencies much, much easier.
 
