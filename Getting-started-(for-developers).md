@@ -133,7 +133,7 @@ In your `server/.env` file, put your S3 bucket name in the following variable:
 AWS_S3_BUCKET_NAME=your-bucket-name
 ```
 
-Next in your `client/src/config` directory, edit `base.js` and similarly fill in your AWS region and S3 bucket name.
+Next in your `client/src/config` directory, edit `base.js` and similarly fill in your S3 bucket name.
 
 ```javascript
 'use strict';
