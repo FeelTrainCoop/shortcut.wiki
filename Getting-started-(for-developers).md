@@ -32,10 +32,10 @@ This also installs [npm](https://www.npmjs.com/), a package manager for Node.js,
 npm install -g node-gyp
 ```
 
-And now a whole bunch of dependencies we need for the server-side rendering of videos:
+And now a whole bunch of dependencies we need for the server-side rendering of videos (plus the Amazon Web Services command line interface):
 
 ```bash
-brew install pkg-config cairo libpng jpeg giflib
+brew install pkg-config cairo libpng jpeg giflib awscli
 ```
 
 Next up, grab the Shortcut project from Github!
@@ -127,10 +127,9 @@ Now we'll set up CORS (cross-domain file access).
 </CORSConfiguration>
 ```
 
-In your `server/.env` file, put your region code and S3 bucket name in the following variables:
+In your `server/.env` file, put your S3 bucket name in the following variable:
 
 ```bash
-AWS_REGION=your-region-code
 AWS_S3_BUCKET_NAME=your-bucket-name
 ```
 
@@ -146,13 +145,10 @@ export default {
   maxClipSeconds: 30,
   minClipSeconds: 0.51,
   analyticsPropertyId: '',
-  s3Region: 'your-region-code',
   s3Bucket: 'your-bucket-name',
   episodesWithProblems: []
 }
 ```
-
-If you're having trouble finding your region code, just look at the browser URL when you're viewing your S3 bucket in the console. It'll look something like `https://s3.console.aws.amazon.com/s3/buckets/your-bucket-name/?region=your-region-code&tab=overview`, so you can just grab the region code from there.
 
 Next, we need to give Shortcut programmatic write access to this bucket. We'll do this the way Amazon suggests, which is to create an IAM user just for Shortcut.
 
@@ -174,6 +170,34 @@ Now you should see an access key and a secret key (the secret key needs to be re
 ```bash
 AWS_ACCESS_KEY_ID=your-access-key
 AWS_SECRET_ACCESS_KEY=your-secret-access-key
+```
+
+Next we'll ask Amazon what the region code is for our Bucket. First we configure the AWS cli tool:
+
+```bash
+aws configure
+```
+
+And enter the access key and secret access key. When it asks for your region code, the default of "None" is fine. When it asks for the output format type "json". (If you need more help with this, check out [Amazon's getting started guide](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html) for the CLI.)
+
+Now we can ask Amazon what region the bucket is in, replacing the last parameter here with your actual bucket identifier:
+
+```bash
+aws s3api get-bucket-location --bucket your-bucket-name
+```
+
+This should return something like this, which gives you the region code:
+
+```bash
+{
+  "LocationConstraint": "us-XXXX-X"
+}
+```
+
+In your `server/.env` file, put your S3 bucket region code in the following variable:
+
+```bash
+AWS_REGION=us-XXXX-X
 ```
 
 Start your server!
