@@ -71,7 +71,7 @@ npm start
 Open a new terminal window/tab and go to the Shortcut client directory and run the local webpack-driven development server.
 
 ```bash
-cd ~/shortcut/client
+cd /path/to/shortcut/client
 npm run serve
 ```
 
