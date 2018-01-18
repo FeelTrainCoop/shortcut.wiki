@@ -245,11 +245,7 @@ Once you're there, fill in the required fields: name, description, website. Thes
 
 > __A Note About The Callback URL__ &mdash; _If you're simply testing on localhost, putting in `localhost:3000` will suffice for now, since this will ultimately just be a browser redirect from the user auth page that will work on your own machine. For others on your network to test it, you could put your internally-accessible IP/port. For the general public or people outside your network to use this, you'll need to point it to a public-facing server._ 
 
-Next you'll see a screen with a "Details" tab. Click on the "Settings" tab and under "Application Type" choose "Read and Write", then hit the update button at the bottom.
-
-Then go to the Keys and Access Tokens tab, and at the bottom click "create my access token". Nothing might happen immediately. Wait a minute and reload the page. then there should be "access token" and "access token secret", which are both long strings of letters and numbers.
-
-At this point you'll have four long strings: your consumer key, consumer secret, application key, and application secret. Put these in your `server/.env` file:
+Next you'll see a screen with a "Details" tab. Click on "Keys and Access Tokens" and you'll see two long strings: your consumer key and consumer secret. Put these in your `server/.env` file:
 
 ```bash
 TWITTER_KEY=XXXXXYYYYYYZZZZZZZ
