@@ -56,9 +56,16 @@ Left-click on the "JSON" link in the top right -- this will take you to a raw JS
 /path/to/data/s01e03/s01e03.json
 ```
 
-# Create the episode metadata
+# Provide the episode metadata
 
-_Note: this is labor-intensive right now in alpha. We'll soon provide a way to automate this._
+There are two ways to give Shortcut the metadata for your episodes:
+
+1) manually specify everything in an `episodes.json` file (what the sample project does)
+2) point Shortcut to your complete RSS feed with your entire show history
+
+We highly recommend using the RSS method since it's one less manual step for you as Shortcut will automatically derive episode titles, publish dates, etc from the RSS. If you don't publish your full RSS history, please consider doing so! Even hundreds of episodes will come out to a sub-1MB file. However, we understand that some podcasts just can't do this, so we also provide the manual JSON method for those shows.
+
+## Option 1: Manually specify episode data (not recommended)
 
 Open a text editor to an empty file and enter the following JSON for your test episode, with the appropriate metadata included:
 
@@ -82,6 +89,28 @@ Save this in the Shortcut data directory as `episodes.json`.  Now your directory
 /path/to/data/s01e03/s01e03.txt
 /path/to/data/s01e03/s01e03.json
 ```
+
+## Option 2: Point the server to your full RSS feed
+
+In your `server/.env` file, set `RSS_FEED` to the URL of your full RSS feed, like so:
+
+```bash
+RSS_FEED=http://example.com/feed.xml
+```
+
+Note: if you have this set, your server will now locally serve your RSS feed from [http://localhost:3000/rss](http://localhost:3000/rss). This endpoint returns a 404 if no feed (or a bad feed) is specified.
+
+# Enable your test episode
+
+If you browse to [http://localhost:8000/#/admin](http://localhost:8000/#/admin) you will see an administration panel with every episode of your podcast.
+
+You will be asked for a username and password. The username is `admin`, the _default password_ is `1234`. Use this for now while testing, then __immediately change the password to something else__ by changing `ADMIN_PASSWORD` in your `server/.env` file. Please generate a secure password!
+
+In the case of an RSS configuration you will see literally all the episodes; in the case of the `episodes.json` configuration you will see just the episodes you specified in that file.
+
+Each episode has an on/off switch which should be set to "off" by default. Switch this to "on" for your test episode, then go back to [http://localhost:8000](http://localhost:8000) and reload the page if necessary to see the episode you just enabled listed on the home page.
+
+At this point, you can click the episode but it will return an error because we have a couple more steps to do.
 
 # Convert your episode to HLS format
 
