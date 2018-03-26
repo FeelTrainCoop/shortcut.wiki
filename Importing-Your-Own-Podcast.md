@@ -117,7 +117,7 @@ At this point, you can click the episode but it will return an error because we 
 We use the [HLS streaming audio format](https://developer.apple.com/streaming/) to enable Shortcut to work well in mobile web browsers. So we need to convert each episode to HLS. In the command line, in the directory where your episode's mp3 file lives, run the following ffmpeg command, replacing `s01e03` with whatever your episode ID is:
 
 ```bash
-ffmpeg -i s01e03.mp3 -profile:v baseline -level 3.0 -start_number 0 -hls_time 10 -hls_list_size 0 -hls_segment_filename 's01e03%03d.ts' -f hls s01e03.m3u8
+ffmpeg -i s01e03.mp3 -map 0:0 -profile:v baseline -level 3.0 -start_number 0 -hls_time 10 -hls_list_size 0 -hls_segment_filename 's01e03%03d.ts' -f hls s01e03.m3u8
 ```
 
 This will create many *.ts files (ten second audio chunks that get streamed) and a `s01e03.m3u8` file that contains the metadata for all the streaming (what order to play the chunks in, etc). Your directory structure should now look something like:
