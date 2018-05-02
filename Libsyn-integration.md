@@ -1,4 +1,4 @@
-
+What follows is a set of wireframes for our upcoming big feature: integrating Shortcut directly with Libsyn! The idea is to provide an easy admin wizard that lets you set up your Shortcut instance and point it at your Libsyn podcast host, and upload transcripts. Ideally you can use Shortcut this way without ever having to touch a command line.
 
 ![A configuration landing page that asks you to enter a Libsyn url.](https://github.com/FeelTrainCoop/shortcut/blob/master/doc-assets/mockups/libsyn-flow/01%20-%20Welcome.png)
 
