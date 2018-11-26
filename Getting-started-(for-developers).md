@@ -89,7 +89,7 @@ http-server --cors .
 
 This will create a CORS-enabled http server at http://localhost:8080. Go to the URL now and make sure it's serving those files. 
 
-Run `npm start` to start your server up. Also make sure your client is running with `npm run serve`.
+Run `npm start` to start your server up. Also make sure your client is still running in another terminal window with `/path/to/shortcut/client/npm run serve`.
 
 ## Set up your AWS S3 bucket
 
