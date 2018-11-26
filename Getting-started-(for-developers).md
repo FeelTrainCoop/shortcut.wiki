@@ -63,14 +63,7 @@ cd ../
 ./setup.sh
 ```
 
-Now start the Shortcut application server:
-
-```bash
-cd server/
-npm start
-```
-
-Open a new terminal window/tab and go to the Shortcut client directory and run the local webpack-driven development server.
+In a new terminal window, go to the Shortcut client directory and run the local webpack-driven development server.
 
 ```bash
 cd /path/to/shortcut/client
@@ -79,7 +72,7 @@ npm run serve
 
 Open http://localhost:8000 in a web browser! It's going to take up to 10-15 seconds to load the first time because of webpack compiling, but will hotload very quickly after that.
 
-At this point you should see Shortcut running! It will have an empty “recent episodes” list, because there are no episodes available.
+We aren't yet running the server-side component, so this is just an empty Shortcut page with no episodes in its list because it has no data to read yet. We'll fix that next.
 
 ## Add the sample episode
 
