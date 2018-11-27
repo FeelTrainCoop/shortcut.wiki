@@ -56,7 +56,7 @@ npm install
 
 For the next step we'll run a bash script that copies template configuration files (which are checked in to git with placeholder data) to the real production configuration files (which are ignored by git for security). The script also installs [Gentle](https://github.com/lowerquality/gentle), the software that we use to align audio to transcripts.
 
-Go back to your root Shortcut directory and run the setup script, which can take 10 or so minutes:
+Go back to your root Shortcut directory and run the setup script. This script compiles Gentle, which depending on your machine can take quite a long time (up to an hour):
 
 ```bash
 cd ../
