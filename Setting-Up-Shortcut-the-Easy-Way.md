@@ -2,6 +2,7 @@
 
 ### Make sure your RSS feed is ready
 ### Have a plain text transcript for at least one episode
+### Configure your S3 bucket
 
 ## Launch a Shortcut server from Amazon
 
