@@ -226,7 +226,7 @@ Click on the episode, select some text to share, click "Next", and you should ha
 
 ## Set up social media sharing
 
-In order to enable direct sharing to Twitter and Facebook, you'll need to register applications on both services.
+In order to enable direct sharing to Twitter, you'll need to register an application on the service.
 
 ### Setting up Twitter sharing
 
@@ -248,27 +248,13 @@ TWITTER_SECRET=AAAAAAABBBBBBBBBBCCCCCCCDDDDDDDD
 TWITTER_CALLBACK=/auth/twitter/callback
 ```
 
-### Setting up Facebook sharing
+### A note about Facebook
 
-As with Twitter, you'll want to register a Facebook application for Shortcut. Go to the [Facebook for Developers dashboard](https://developers.facebook.com/apps) while logged in as whatever Facebook user account you want to administer the application from (you can add multiple administrators to the app after it's created).
-
-Click "Add a New App" and give it a customer-facing name, then submit.
-
-You should immediately see a page with your app profile, including the App ID and an App Secret. Put both of these in your `server/.env` file:
-
-```bash
-FACEBOOK_ID=1234567890
-FACEBOOK_SECRET=XXXXXYYYYYYZZZZZZ
-FACEBOOK_CALLBACK=/auth/facebook/callback
-```
-
-Next choose "Settings" from the left hand menu and then the "Add Platform" button. Choose "Website" as your platform, and add your callback URL to the "Site URL" field. If you're testing on localhost using our defaults, it would be `http://localhost:3000/auth/facebook/callback`. The same notes on the callback URL apply from the Twitter section above.
-
-> __Note__ &mdash; _If you need more detailed instructions, please refer to [Facebook's documentation on the process](https://developers.facebook.com/docs/apps/register/)._
+We used to support posting to Facebook but they removed the `publish_actions` permission and so we can't post video directly to Facebook anymore. [More info here.](https://developers.facebook.com/blog/post/2018/04/24/new-facebook-platform-product-changes-policy-updates/)
 
 ### Testing social media sharing
 
-At this point, you should be able to restart your Shortcut server and use the "Connect" menu to log in to either Twitter or Facebook. It will ask you to authorize the application to post on your behalf, and then redirect you back to your Shortcut server. At this point you can share directly from the Sharing page, after you've generated a video.
+At this point, you should be able to restart your Shortcut server and use the "Connect" menu to log in to Twitter. It will ask you to authorize the application to post on your behalf, and then redirect you back to your Shortcut server. At this point you can share directly from the Sharing page, after you've generated a video.
 
 ## Conclusion
 
