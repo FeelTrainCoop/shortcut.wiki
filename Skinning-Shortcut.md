@@ -14,7 +14,7 @@ Customizing Shortcut's colors and fonts is done through changing variables defin
 
 ## Animation customization
 
-You can create your own footer by editing [the blank/transparent PNG provided](https://github.com/FeelTrainCoop/shortcut/blob/master/client/src/images/animation-footer.png) (or provide your own 400x86 transparent PNG).
+You can create your own footer by editing [the blank/transparent PNG provided](https://github.com/FeelTrainCoop/shortcut/tree/master/client/src/images) (or provide your own 400x86 transparent PNG).
 
 See the "Animation properties" section below for information on changing animation colors.
 
