@@ -1,4 +1,4 @@
-For ease of production deployment we provide an [Amazon Machine Image](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html) that you can deploy with one click to EC2. Once you boot up our pre-configured server, after setting up some stuff on Amazon, you can use the friendly web-based setup forms to get your podcast ready to go.
+If you're a super technical person you can set up shortcut from scratch following the other pages on this wiki, but not everyone is super technical. With that in mind we set up a pre-configured Shortcut server on Amazon Web Services that you can deploy with one click. Once you boot up our pre-configured server, after setting up some stuff on Amazon, you can use the friendly web-based setup forms to get your podcast ready to go. You'll of course have to pay for running these servers, but it's not all that expensive (something along the lines of $10/mo, of course the more people use your Shortcut server the more it will cost).
 
 ## Before starting
 
