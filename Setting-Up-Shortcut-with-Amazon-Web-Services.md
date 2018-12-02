@@ -1,5 +1,3 @@
-# Setting up Shortcut with Amazon Web Services
-
 For ease of production deployment we provide an [Amazon Machine Image](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html) that you can deploy with one click to EC2. Once you boot up our pre-configured server, after setting up some stuff on Amazon, you can use the friendly web-based setup forms to get your podcast ready to go.
 
 ## Before starting
