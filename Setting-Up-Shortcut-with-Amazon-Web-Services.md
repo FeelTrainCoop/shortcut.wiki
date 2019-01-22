@@ -60,10 +60,12 @@ We use S3, Amazon's file storage service, as part of Shortcut. The Shortcut serv
 * Go to [your S3 dashboard](https://s3.console.aws.amazon.com/s3/).
 * Click "Create Bucket"
 * Name it something like `shortcut-my-podcast`, and _make a note of this name_
-* Select a region, ideally one geographically close to most of your listeners
-* _Write down the region you just chose._ It should be a place name like "US East (N. Virginia)" or "Asia Pacific (Seoul)". We're going to use this later.
+* Select a region, ideally one geographically close to most of your listeners. DO NOT PICK "US East (N. Virginia)" -- Amazon treats that as a special case for silly legacy reasons so certain things don't work and it's easier on everyone if you just don't go with that region.
+* _Write down the region you just chose._ It should be a place name like "US West (Oregon)" or "Asia Pacific (Seoul)". We're going to use this later.
 * Click "Next" twice to get to "Set Permissions" and uncheck all four of the check boxes. (videos are created and uploaded to S3, so users need to be able to download those videos)
 * Hit "Next" and then "Create Bucket"
+
+Next, [go to this page](https://docs.aws.amazon.com/general/latest/gr/rande.html) and look up the short region code for your S3 bucket. For example, if you picked "Canada (Central)" then your short code will be `ca-central-1`. Find that on the table here
 
 Now we'll set up CORS (cross-domain file access).
 
