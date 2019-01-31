@@ -1,4 +1,8 @@
-If you're a super technical person you can set up shortcut from scratch following the other pages on this wiki, but not everyone is super technical. With that in mind we set up a pre-configured Shortcut server on Amazon Web Services that you can deploy with one click. Once you boot up our pre-configured server, after setting up some stuff on Amazon, you can use the friendly web-based setup forms to get your podcast ready to go. You'll of course have to pay for running these servers, but it's not all that expensive (something along the lines of $10/mo, of course the more people use your Shortcut server the more it will cost).
+This page is a guide to setting up Shortcut on an Amazon AWS server. If you have set up a Wordpress site on a web server, you should probably be able to do the steps listed here. If you haven't, you might want to consider hiring a web developer to set it up for you (once it's set up, administering it is really easy).
+
+ You'll of course have to pay for running the server on Amazon, but it's not all that expensive: something along the lines of $10/mo, of course the more people use your Shortcut server the more it will cost. If your podcast is low-traffic, you might even be able to get away with using their free tier.
+
+As always, if you run into any roadblocks, please [https://gitter.im/shortcut-support/Lobby](sign in to our Gitter chat room) and we (the Feel Train team) will get back to you as soon as we can.
 
 ## Before starting
 
