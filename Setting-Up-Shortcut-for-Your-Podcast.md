@@ -2,7 +2,7 @@ This page is a guide to setting up Shortcut on an Amazon AWS server. If you have
 
  You'll of course have to pay for running the server on Amazon, but it's not all that expensive: something along the lines of $10/mo, of course the more people use your Shortcut server the more it will cost. If your podcast is low-traffic, you might even be able to get away with using their free tier.
 
-As always, if you run into any roadblocks, please [https://gitter.im/shortcut-support/Lobby](sign in to our Gitter chat room) and we (the Feel Train team) will get back to you as soon as we can.
+As always, if you run into any roadblocks, please [sign in to our Gitter chat room](https://gitter.im/shortcut-support/Lobby) and we (the Feel Train team) will get back to you as soon as we can.
 
 ## Before starting
 
