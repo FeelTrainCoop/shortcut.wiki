@@ -1,4 +1,10 @@
-**Getting Started (for devs)**
+### * For Podcasters *
+
+[Home](https://github.com/FeelTrainCoop/shortcut/wiki/)
+
+[Getting Started with Shortcut](https://github.com/FeelTrainCoop/shortcut/wiki/Setting-Up-Shortcut-for-Your-Podcast)
+
+### * Everything below here is for developers *
 
 [[Run It Locally|Getting-started-(for-developers)]]
 
@@ -23,7 +29,5 @@
 **Nitty-Gritty**
 
 [[System Overview]]
-
-[[Release Cycle|Shortcut Release Cycle]]
 
 [[Code of Conduct|Shortcut Code of Conduct]]
