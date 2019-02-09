@@ -1,3 +1,5 @@
+__This is a guide for Shortcut 1.0. You probably want [this guide](https://github.com/FeelTrainCoop/shortcut/wiki/Setting-Up-Shortcut-for-Your-Podcast) instead.__
+
 # Setting up Shortcut for production on AWS
 
 For ease of production deployment we provide an [Amazon Machine Image](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html) that you can deploy with one click to EC2. There is still manual customization involved, but at least this prevents you from having to set up all the dependencies from scratch.
