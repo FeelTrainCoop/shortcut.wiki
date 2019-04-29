@@ -17,7 +17,7 @@ This last bit is really important. If you don't have a transcript, Shortcut won'
 
 ## Launching the AMI
 
-To launch an EC2 instance with the Shortcut AMI, simply [click this bookmark link](https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#LaunchInstanceWizard:ami=ami-06fb5923090447660), which will begin the instance creation process for you. You should now see the "Step 2: Choose an Instance Type" prompt&mdash;select a `t2.small` or larger instance. The larger the instance you pick, the more money it will generally cost you to run but a larger instance will handle more traffic and synchronize your transcripts faster. A `t2.small` is good enough though it can take a long time to synchronize transcripts for long episodes.
+To launch an EC2 instance with the Shortcut AMI, simply [click this bookmark link](https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#LaunchInstanceWizard:ami=ami-0cd8e1383d86c18ab), which will begin the instance creation process for you. You should now see the "Step 2: Choose an Instance Type" prompt&mdash;select a `t2.small` or larger instance. The larger the instance you pick, the more money it will generally cost you to run but a larger instance will handle more traffic and synchronize your transcripts faster. A `t2.small` is good enough though it can take a long time to synchronize transcripts for long episodes.
 
 Press "Next" until you get to "Configure Security Groups" and configure a new security group with the following rules:
 
