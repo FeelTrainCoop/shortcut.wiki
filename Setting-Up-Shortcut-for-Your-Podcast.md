@@ -109,7 +109,7 @@ Next, we need to give Shortcut programmatic write access to this bucket. We'll d
 
 Now you should see an access key and a secret key (the secret key needs to be revealed by clicking "Show"). Copy both of these into a text file because we'll be using them in our next steps.
 
-You should now have written down: an access key, a secret key, a region (like "US East (N. Virginia)") and the name of your bucket. We're going to use these in our next steps.
+You should now have written down: an access key, a secret key, a region (like "US West (Oregon)"), the region's code (like `us-west-2`) and the name of your bucket. We're going to use these in our next steps.
 
 ## Use the setup wizard
 
