@@ -73,7 +73,7 @@ Next, [go to this page](https://docs.aws.amazon.com/general/latest/gr/rande.html
 
 Now we'll set up CORS (cross-domain file access).
 
-* From the main S3 dashboard, click on the name of the bucket you just created
+* From [the main S3 dashboard](https://s3.console.aws.amazon.com/s3/home), click on the name of the bucket you just created
 * Click the "Permissions" tab
 * Click the "CORS configuration" button
 * Overwrite the example CORS configuration with the one below and hit "Save"
