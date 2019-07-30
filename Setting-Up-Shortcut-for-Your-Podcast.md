@@ -90,9 +90,31 @@ Now we'll set up CORS (cross-domain file access).
 </CORSConfiguration>
 ```
 
-Save that and now you should be good to go!
+Save that, and now we're going to set a "Bucket Policy", which is rules for access to all the files in the bucket. We want to make anything stored here downloadable by people with the URL, since this is storage for a website and we're not storing any private or sensitive information (just video clips from your podcast!).
 
-Next, we need to give Shortcut programmatic write access to this bucket. We'll do this the way Amazon suggests, which is to create an IAM user just for Shortcut.
+* From [the main S3 dashboard](https://s3.console.aws.amazon.com/s3/home), click on the name of the bucket you just created
+* Click the "Permissions" tab
+* Click the "Bucket Policy" button
+* Copy the configuration below into the text box, **making sure to replace YOURBUCKETNAME with the name of the S3 bucket you created**
+
+```json
+{
+  "Version":"2012-10-17",
+  "Statement":[
+    {
+      "Sid":"AddPerm",
+      "Effect":"Allow",
+      "Principal": "*",
+      "Action":["s3:GetObject"],
+      "Resource":["arn:aws:s3:::YOURBUCKETNAME/*"]
+    }
+  ]
+}
+```
+
+Hit "save" and double check that "YOURBUCKETNAME" is not in there and it's the actual name of your S3 bucket. At this point we're done with S3 permissions!
+
+So, the world can read files from this bucket. Next, we need to give Shortcut programmatic write access to this bucket. We'll do this the way Amazon suggests, which is to create an IAM user just for Shortcut.
 
 * Go to [your IAM dashboard](https://console.aws.amazon.com/iam/).
 * Click "Users" in the left-hand menu
