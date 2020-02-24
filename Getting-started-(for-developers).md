@@ -195,6 +195,13 @@ In your `server/.env` file, put your S3 bucket region code in the following vari
 AWS_REGION=us-XXXX-X
 ```
 
+And in your client's `client/src/config/base.js` file, update the `s3Region` variable:
+
+```
+  s3Region: 'us-XXXX-X'
+```
+
+
 Start your server!
 
 ```bash
