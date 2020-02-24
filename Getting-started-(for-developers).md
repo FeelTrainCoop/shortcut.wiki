@@ -173,7 +173,7 @@ Next we'll ask Amazon what the region code is for our Bucket. First we configure
 aws configure
 ```
 
-And enter the access key and secret access key. When it asks for your region code, the default of "None" is fine. When it asks for the output format type "json". (If you need more help with this, check out [Amazon's getting started guide](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html) for the CLI.)
+And enter the access key and secret access key. When it asks for your region code, put "us-east-1" as a default. When it asks for the output format type "json". (If you need more help with this, check out [Amazon's getting started guide](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html) for the CLI.)
 
 Now we can ask Amazon what region the bucket is in, replacing the last parameter here with your actual bucket identifier:
 
